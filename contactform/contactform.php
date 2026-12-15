@@ -24,16 +24,21 @@
 
 /********** Do not edit from the below line ***********/
 
-  if(!isset($_SERVER['HTTP_X_REQUESTED_WITH']) AND strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) != 'xmlhttprequest') {
+  if(strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'xmlhttprequest' || $_SERVER['REQUEST_METHOD'] !== 'POST') {
     die('Sorry Request must be Ajax POST');
+  }
+
+  // Strip tags and line breaks so values can't inject extra mail headers.
+  function clean_line($value) {
+    return trim(str_replace(array("\r", "\n"), ' ', strip_tags((string)$value)));
   }
 
   if(isset($_POST)) {
 
-    $name = filter_var($_POST["name"], FILTER_SANITIZE_STRING);
-    $email = filter_var($_POST["email"], FILTER_SANITIZE_EMAIL);
-    $subject = filter_var($_POST["subject"], FILTER_SANITIZE_STRING, FILTER_FLAG_NO_ENCODE_QUOTES);
-    $message = filter_var($_POST["message"], FILTER_SANITIZE_STRING);
+    $name = clean_line($_POST["name"] ?? '');
+    $email = filter_var(trim($_POST["email"] ?? ''), FILTER_VALIDATE_EMAIL);
+    $subject = clean_line($_POST["subject"] ?? '');
+    $message = trim(strip_tags((string)($_POST["message"] ?? '')));
 
     if(!$contact_email_to || $contact_email_to == 'contact@example.com') {
       die('The contact form receiving email address is not configured!');
@@ -67,14 +72,15 @@
     $headers .= 'Content-Type: text/html; charset=UTF-8' . PHP_EOL;
     $headers .= 'X-Mailer: PHP/' . phpversion();
 
-    $message_content = '<strong>' . $name_title . '</strong> ' . $name . '<br>';
-    $message_content .= '<strong>' . $email_title . '</strong> ' . $email . '<br>';
-    $message_content .= '<strong>' . $message_title . '</strong> ' . nl2br($message);
+    $esc = function($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); };
+    $message_content = '<strong>' . $name_title . '</strong> ' . $esc($name) . '<br>';
+    $message_content .= '<strong>' . $email_title . '</strong> ' . $esc($email) . '<br>';
+    $message_content .= '<strong>' . $message_title . '</strong> ' . nl2br($esc($message));
 
     $sendemail = mail($contact_email_to, $subject_title . ' ' . $subject, $message_content, $headers);
 
     if( $sendemail ) {
-      echo 'Mail has been sent successfuly';
+      echo 'OK'; // contactform.js checks for exactly 'OK'
     } else {
       echo 'Could not send mail! Please check your PHP mail configuration.';
     }
