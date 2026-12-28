@@ -680,3 +680,22 @@
 .sb-section-aside { display: grid; gap: 12px; }
 .sb-lang-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; }
 .sb-lang-links .sb-more { margin-top: 0; }
+
+/* Header between 992px and 1199px: the full row (brand, six links, Call,
+   Book Appointment) is too wide, so the Call text button becomes the
+   round phone button and the links sit a little closer. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .sb-actions .sb-btn--line { display: none; }
+  .sb-actions .sb-iconbtn--call { display: inline-flex; width: 46px; height: 46px; border-radius: 50%; }
+  .sb-nav a { padding: 10px 10px; }
+  .sb-header-inner { gap: 12px; }
+}
+/* Narrowest desktop sizes (992px-1099px): a little more room still. The
+   email leaves the top strip (it is in the footer), the brand tagline
+   hides, and the links sit closer. */
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  .sb-topbar-inner > .sb-topbar-item:nth-child(2) { display: none; }
+  .sb-topbar-item { white-space: nowrap; }
+  .sb-header .sb-brand-tag { display: none; }
+  .sb-nav a { padding: 10px 8px; }
+}
