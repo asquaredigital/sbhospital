@@ -4,7 +4,8 @@
     <title>Expert Consultants at SB Hospital</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<meta name="description" content="Meet our expert consultants at SB Hospital. Our team specializes in various medical fields, providing personalized care and advanced treatments. Consult with our specialists today for comprehensive healthcare solutions">
+    <meta name="description" content="Meet our expert consultants at SB Hospital. Our team specializes in various medical fields, providing personalized care and advanced treatments. Consult with our specialists today for comprehensive healthcare solutions">
+
     <link href="https://fonts.googleapis.com/css?family=Work+Sans:100,200,300,400,500,600,700,800,900" rel="stylesheet">
 
     <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
@@ -24,22 +25,13 @@
     
     <link rel="stylesheet" href="css/flaticon.css">
     <link rel="stylesheet" href="css/icomoon.css">
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="stylesheet" href="css/mycss.css">
-	<style>
-		body
-		{
-			font-size: 14px;
-		}
-	</style>
-	<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
-    <script>
-    $(function(){
-    $("#header").load("header.html");
-    $("#footer").load("footer.html");
-    });
-    </script>
-	<!-- Google tag (gtag.js) -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mycss.css">
+	<link rel="stylesheet" href="css/site.css">
+	<link rel="stylesheet" href="css/about.css">
+	<link rel="stylesheet" href="css/doctors.css">
+	<script src="js/site.js" defer></script>
+  <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11212768397">
 </script>
 <script>
@@ -51,335 +43,312 @@
 </script>
   </head>
   <body>
-    <div id="header"><!--Your header.html placeholder--></div>
+	<a class="sb-skip" href="#sb-main">Skip to main content</a>
 
-    <!-- END nav -->
-    
-    <section class="hero-wrap hero-wrap-2" style="background-image: url('images/bg_1.jpg');" data-stellar-background-ratio="0.5">
-      <div class="overlay"></div>
-      <div class="container">
-        <div class="row no-gutters slider-text align-items-center justify-content-center">
-          <div class="col-md-9 ftco-animate text-center">
-            <h1 class="mb-2 bread">Qualified Doctors</h1>
-            <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Doctor <i class="ion-ios-arrow-forward"></i></span></p>
-          </div>
-        </div>
+	<!-- Icons used by the header -->
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	  <symbol id="sb-i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+	  <symbol id="sb-i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+	  <symbol id="sb-i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+	  <symbol id="sb-i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+	  <symbol id="sb-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+	  <symbol id="sb-i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+	  <symbol id="sb-i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+	  <symbol id="sb-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+	  <symbol id="sb-i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+	  <symbol id="sb-i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+	  <symbol id="sb-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+	  <symbol id="sb-i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+	  <symbol id="sb-i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+	  <symbol id="sb-i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2zM21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.929 4.929l.707.707M12 12v6"/></symbol>
+	  <symbol id="sb-i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM22 17.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+	  <symbol id="sb-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+	  <symbol id="sb-i-microscope" viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
+	  <symbol id="sb-i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+	  <symbol id="sb-i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
+	</svg>
+
+	<!-- Section 1: header. Top strip shows on desktop only and scrolls away; the main row stays stuck. -->
+	<div class="sb-topbar">
+	  <div class="sb-wrap sb-topbar-inner">
+	    <p class="sb-topbar-item">
+	      <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg>
+	      <a href="tel:+917094440531">+91 70944 40531</a>,&nbsp;<a href="tel:+917094440532">+91 70944 40532</a>
+	    </p>
+	    <p class="sb-topbar-item">
+	      <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-mail"/></svg>
+	      <a href="mailto:sbhospital1990@gmail.com">sbhospital1990@gmail.com</a>
+	    </p>
+	    <p class="sb-topbar-item sb-topbar-address">
+	      <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg>
+	      Rajappa Nagar, Medical College Road, Thanjavur - 613007
+	    </p>
+	  </div>
+	</div>
+
+	<header class="sb-header">
+	  <div class="sb-wrap sb-header-inner">
+	    <a class="sb-brand" href="index.html">
+	      <img src="images/logo.png" alt="SB Hospital logo" width="56" height="56">
+	      <span>
+	        <span class="sb-brand-name">SB Hospital</span>
+	        <span class="sb-brand-tag">Thanjavur · Since 1990</span>
+	      </span>
+	    </a>
+
+	    <nav class="sb-nav" id="sb-nav" aria-label="Main">
+	      <ul>
+	        <li><a href="about-us.html">About</a></li>
+	        <li><a href="consultants.html" aria-current="page">Doctors</a></li>
+	        <li><a href="treatment.html">Treatments</a></li>
+	        <li><a href="facilities.html">Facilities</a></li>
+	        <li><a href="news-events.html">Events</a></li>
+	        <li><a href="contact.html">Contact</a></li>
+	        <li class="sb-nav-book"><a class="sb-btn sb-btn--solid" href="contact.html">
+	          <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a></li>
+	      </ul>
+	    </nav>
+
+	    <div class="sb-actions">
+	      <a class="sb-btn sb-btn--line" href="tel:+917094440531">
+	        <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg> Call
+	      </a>
+	      <a class="sb-btn sb-btn--solid" href="contact.html">Book Appointment</a>
+	      <a class="sb-iconbtn sb-iconbtn--call" href="tel:+917094440531" aria-label="Call SB Hospital on +91 70944 40531">
+	        <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg>
+	      </a>
+	      <button class="sb-iconbtn sb-menu-btn" type="button" aria-controls="sb-nav" aria-expanded="false" aria-label="Open menu">
+	        <svg class="sb-icon sb-icon-open" aria-hidden="true"><use href="#sb-i-menu"/></svg>
+	        <svg class="sb-icon sb-icon-close" aria-hidden="true"><use href="#sb-i-close"/></svg>
+	      </button>
+	    </div>
+	  </div>
+	</header>
+
+	<main id="sb-main" tabindex="-1">
+
+<!-- Doctors. Banner, the founder, then the consultants. "Know more" opens each doctor's details (native <details>). -->
+<section class="sb-page-banner" aria-labelledby="sb-page-title">
+  <div class="sb-wrap">
+    <nav class="sb-crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Doctors</li>
+      </ol>
+    </nav>
+    <h1 class="sb-page-title" id="sb-page-title">Qualified doctors</h1>
+    <p class="sb-page-lead">Only the senior-most, well-qualified consultants with adequate experience and expertise in their field are available.</p>
+  </div>
+</section>
+
+<section class="sb-docs-founder" aria-labelledby="sb-founder-name">
+  <div class="sb-wrap">
+    <div class="sb-founder-card">
+      <img src="images/doctors/s-balasubramanian.jpg" width="479" height="600" alt="Dr. S. Balasubramanian" fetchpriority="high">
+      <div>
+        <p class="sb-eyebrow">Founder, Chairman</p>
+        <h2 class="sb-founder-card-name" id="sb-founder-name">Dr. S. Balasubramanian</h2>
+        <p class="sb-quals">MS, MCh, FIAMS</p>
+        <p class="sb-founder-card-role">Chief consultant and urological surgeon</p>
+        <p class="sb-founder-card-bio">Dr. S. Balasubramanian, the founder chairman and administrative head of the hospital, is also the chief consultant and head of the panel of specialists. With his basic qualification of MS (Master of Surgery) in general surgery and experience in a district hospital, he has valuable surgical experience from 1970. Since 1975 he has been a teacher and practising urological surgeon.</p>
+        <a class="sb-more" href="about-us.html">Read our story <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
       </div>
-    </section>
-		
-		<section class="ftco-section">
-			<div class="container">
-				<div class="row">
-						<div class="col-md-6 col-lg-3 ftco-animate">
-						
-					</div>
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						<div class="staff">
-							<div class="img-wrap d-flex align-items-stretch">
-							<img src="images/Dr. S. Balasubramanian.jpg" alt="Dr. S. Balasubramanian" class="img align-self-stretch" />
-							</div>
-							<div class="text pt-3 text-center">
-								<h3>Dr. S. Balasubramanian MS, MCh, FIAMS</h3>
-								<span class="position mb-2">CHIEF CONSULTANT AND UROLOGICAL SURGEON</span>
-								<div class="faded">
-									<p>Founder, Chairman</p>
-									<label style="color:rgb(23, 84, 218);" onclick="doc('doc1'); ">Know More</label>
-									<p style="text-align: justify;" id="doc1"></p>
-									<ul class="ftco-social text-center">
-		                <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-		              </ul>
-	              </div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						
-					</div>
-					
+    </div>
+  </div>
+</section>
 
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						<div class="staff">
-							<div class="img-wrap d-flex align-items-stretch">
-							<img src="images/Dr. B.Vijay Anand.jpg" alt="Dr. B.Vijay Anand" class="img align-self-stretch" />
+<section class="sb-docs" aria-labelledby="sb-docs-title">
+  <div class="sb-wrap">
+    <div class="sb-section-head">
+      <div>
+        <p class="sb-eyebrow">Our consultants</p>
+        <h2 class="sb-section-title" id="sb-docs-title">Specialists at SB Hospital</h2>
+      </div>
+    </div>
+    <ul class="sb-doc-grid">
+      <li class="sb-doc">
+        <img src="images/doctors/b-vijay-anand.jpg" width="479" height="600" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. B. Vijay Anand</h3>
+          <p class="sb-doc-quals">MS, MCh</p>
+          <p class="sb-doc-role">Consultant urologist, transplant surgeon<br>Managing Director</p>
+          <details class="sb-doc-more">
+            <summary><span class="sb-more-closed">Know more</span><span class="sb-more-open">Show less</span> <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg></summary>
+            <div class="sb-doc-bio">
+              <p>After his basic qualification in general surgery, Dr. Vijay Anand specialised in urological surgery at SEMC, Chennai, and took his MCh degree from the MGR University in 2010. Since then he has been practising urological surgery.</p>
+              <p>He took special training in laparoscopic urological surgery from masters in the field in Cochin, and had special exposure to the most modern technological advances in urological surgery at Nadiad.</p>
+              <p>Dr. Vijay also shoulders most of the responsibilities of administration of the hospital and ably assists the Chairman.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="sb-doc">
+        <img src="images/doctors/l-senthil-nayagam.jpg" width="184" height="231" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. L. Senthil Nayagam</h3>
+          <p class="sb-doc-quals">MD, DM</p>
+          <p class="sb-doc-role">Consultant nephrologist, transplant physician</p>
+          <details class="sb-doc-more">
+            <summary><span class="sb-more-closed">Know more</span><span class="sb-more-open">Show less</span> <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg></summary>
+            <div class="sb-doc-bio">
+              <p>Dr. Senthil Nayagam graduated from Madurai Medical College in 1999. He took his MD in general medicine from the Postgraduate Institute of Medical Sciences, Chandigarh, in 2002. Soon after, as the topper in the all-India selection examination, he was selected for his super-speciality course and acquired DM (Nephrology) in 2006.</p>
+              <p>Since then he has been a consultant nephrologist and renal transplant physician. Under his supervision and guidance, renal replacement therapy is going on successfully at SB Hospital. With the team of transplant surgeons, a large number of renal transplants have been done at SB Hospital.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="sb-doc">
+        <img src="images/doctors/r-vijai-ananth.jpg" width="480" height="600" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. R. Vijai Ananth</h3>
+          <p class="sb-doc-quals">MD, DM</p>
+          <p class="sb-doc-role">Consultant cardiologist</p>
+          <details class="sb-doc-more">
+            <summary><span class="sb-more-closed">Know more</span><span class="sb-more-open">Show less</span> <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg></summary>
+            <div class="sb-doc-bio">
+              <p>Dr. Vijai Ananth graduated from Mahatma Gandhi Medical College, Puducherry. He did his doctorate in cardiology at the Sher-i-Kashmir Institute of Medical Sciences in 2016.</p>
+              <p>Since then he has been a practising cardiologist, with a large number of successful angiograms and angioplasties to his credit.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="sb-doc">
+        <img src="images/doctors/m-mani-malar.jpg" width="479" height="600" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. M. Mani Malar</h3>
+          <p class="sb-doc-quals">MBBS, DGO</p>
+          <p class="sb-doc-role">Consultant gynaecologist<br>Assisted reproductive medicine consultant</p>
+          <details class="sb-doc-more">
+            <summary><span class="sb-more-closed">Know more</span><span class="sb-more-open">Show less</span> <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg></summary>
+            <div class="sb-doc-bio">
+              <p>Dr. M. Mani Malar graduated in 2004 and specialised in obstetrics and gynaecology in 2006 at Annamalai University. She specialised in reproductive medicine in 2014 at Chettinad Medical College, Chennai.</p>
+              <p>Since then she has been devoted to treating infertile couples, with very successful results.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="sb-doc">
+        <img src="images/doctors/b-ramya.jpg" width="479" height="600" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. B. Ramya</h3>
+          <p class="sb-doc-quals">MBBS, D.Diab</p>
+          <p class="sb-doc-role">Diabetologist and in-house sonologist</p>
+          <details class="sb-doc-more">
+            <summary><span class="sb-more-closed">Know more</span><span class="sb-more-open">Show less</span> <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg></summary>
+            <div class="sb-doc-bio">
+              <p>Dr. B. Ramya graduated in 2004 from Vinayaga Medical Mission Hospital, Salem. From 2004 to 2006 she worked as a clinical research coordinator at the Postgraduate Institute of Medical Sciences, Chandigarh.</p>
+              <p>She then specialised in diabetology at Annamalai University in 2010, and completed a training course at Thanjavur Medical College in 2013.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="sb-doc">
+        <img src="images/doctors/r-umamaheswari.jpg" width="480" height="600" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. R. Umamaheswari</h3>
+          <p class="sb-doc-role">Consultant paediatrician</p>
+        </div>
+      </li>
+      <li class="sb-doc">
+        <img src="images/doctors/ravindran.jpg" width="480" height="600" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. Ravindran</h3>
+          <p class="sb-doc-quals">MS, MCh</p>
+          <p class="sb-doc-role">Plastic surgeon</p>
+          <details class="sb-doc-more">
+            <summary><span class="sb-more-closed">Know more</span><span class="sb-more-open">Show less</span> <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg></summary>
+            <div class="sb-doc-bio">
+              <p>Dr. Ravindran took his MBBS at Thanjavur Medical College and was a successful general surgeon at Thanjavur Medical College for many years.</p>
+              <p>He then specialised as a plastic surgeon, and has long experience in reconstructive surgery.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+      <li class="sb-doc">
+        <img src="images/doctors/p-mohanraja.jpg" width="480" height="600" alt="" loading="lazy">
+        <div class="sb-doc-body">
+          <h3 class="sb-doc-name">Dr. P. Mohanraja</h3>
+          <p class="sb-doc-quals">MS, MCh</p>
+          <p class="sb-doc-role">Vascular surgeon</p>
+          <details class="sb-doc-more">
+            <summary><span class="sb-more-closed">Know more</span><span class="sb-more-open">Show less</span> <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg></summary>
+            <div class="sb-doc-bio">
+              <p>Dr. Mohanraja took his MBBS degree from Vinayaka Missions Medical College in 2008, completed MS General Surgery at MMC in 2013 and MCh Vascular Surgery in 2018.</p>
+              <p>He has special training in endovascular procedures from the Sree Chitra Tirunal Institute for Medical Sciences, Trivandrum, and from Sri Ramachandra Medical College, Chennai. He also had special training in vascular surgery at Sir Ganga Ram Hospital, New Delhi, and worked in the vascular surgery department of MS Ramaiah Hospital, Bangalore.</p>
+              <p>Since then he has been a successful vascular surgeon with a special interest in aneurysm repair and diabetic foot management.</p>
+            </div>
+          </details>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
 
-							</div>
-							<div class="text pt-3 text-center">
-								<h3>Dr. B.Vijay Anand MS, Mch</h3>
-								<span class="position mb-2">Consultant Urologist, Transplant</span>
-								<div class="faded">
-									<p>Surgeon, Managing Director.</p>
-									<label style="color:rgb(23, 84, 218);" onclick="doc('doc2'); ">Know More</label>
-									<p style="text-align: justify;" id="doc2"></p>
-									<ul class="ftco-social text-center">
-		                <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-		              </ul>
-	              </div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						<div class="staff">
-							<div class="img-wrap d-flex align-items-stretch">
-								<img src="images/Dr. L.Senthil Nayagam.jpg" alt="Dr. L.Senthil Nayagam" class="img align-self-stretch" />
+<section class="sb-cta" aria-labelledby="sb-cta-title">
+  <div class="sb-wrap">
+    <div class="sb-cta-panel">
+      <div class="sb-cta-copy">
+        <p class="sb-eyebrow">Since 1990</p>
+        <h2 class="sb-section-title" id="sb-cta-title">We have a passion for healing and compassion for our patients</h2>
+        <p class="sb-cta-lead">Talk to our urology, nephrology, fertility and heart specialists in Thanjavur. Emergency care and dialysis are open 24 hours a day.</p>
+      </div>
+      <div class="sb-cta-actions">
+        <a class="sb-btn sb-btn--white sb-btn--lg" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+        <a class="sb-btn sb-btn--ghost sb-btn--lg" href="tel:+917094440531"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg> Call +91 70944 40531</a>
+      </div>
+    </div>
+  </div>
+</section>
+	</main>
 
-							</div>
-							<div class="text pt-3 text-center">
-								<h3>Dr. L.Senthil Nayagam MD DM</h3>
-								<span class="position mb-2">Consultant Nephrologist, Transplant </span>
-								<div class="faded">
-									<p>Transplant Physician</p>
-									<label style="color:rgb(23, 84, 218);" onclick="doc('doc3'); ">Know More</label>
-									<p style="text-align: justify;" id="doc3"></p>
-									<ul class="ftco-social text-center">
-		                <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-		              </ul>
-	              </div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						<div class="staff">
-							<div class="img-wrap d-flex align-items-stretch">
-								<img src="images/Dr. R.Vijai Ananth.jpg" alt="Dr. R.Vijai Ananth" class="img align-self-stretch" />
+<footer class="sb-footer">
+  <div class="sb-wrap">
+    <div class="sb-footer-cols">
+      <div class="sb-footer-about">
+        <a class="sb-brand sb-brand--light" href="index.html">
+          <img src="images/logo.png" alt="SB Hospital logo" width="56" height="56" loading="lazy">
+          <span>
+            <span class="sb-brand-name">SB Hospital</span>
+            <span class="sb-brand-tag">Thanjavur · Since 1990</span>
+          </span>
+        </a>
+        <p>Tertiary referral centre for urology, nephrology and male infertility for Thanjavur, Tiruvarur, Nagapattinam, Pudukkottai, Ariyalur and Karaikal districts.</p>
+        <p class="sb-footer-open"><span aria-hidden="true"></span>Open 24/7 · Emergency &amp; dialysis</p>
+      </div>
+      <nav class="sb-footer-links" aria-labelledby="sb-footer-explore">
+        <h2 class="sb-footer-head" id="sb-footer-explore">Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about-us.html">About</a></li>
+          <li><a href="why-choose-us.html">Why choose us</a></li>
+          <li><a href="consultants.html" aria-current="page">Doctors</a></li>
+          <li><a href="treatment.html">Treatments</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="news-events.html">News &amp; events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="sb-footer-contact">
+        <h2 class="sb-footer-head">Contact</h2>
+        <address>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=SB+Hospital+Rajappa+Nagar+Medical+College+Road+Thanjavur" target="_blank" rel="noopener">Rajappa Nagar, Medical College Road, Thanjavur 613007</a></p>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg><span><a href="tel:+917094440531">+91 70944 40531</a><br><a href="tel:+917094440532">+91 70944 40532</a></span></p>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-mail"/></svg><a href="mailto:sbhospital1990@gmail.com">sbhospital1990@gmail.com</a></p>
+        </address>
+        <a class="sb-btn sb-btn--white" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+      </div>
+    </div>
+    <div class="sb-footer-bar">
+      <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+      <p>© 2026 S.B Hospital. All rights reserved.</p>
+      <p>Designed by <a href="https://asquare.tech" target="_blank" rel="noopener">ASQUARE DIGITAL SOLUTIONS</a></p>
+    </div>
+  </div>
+</footer>
 
-							</div>
-							<div class="text pt-3 text-center">
-								<h3>Dr. R.Vijai Ananth,M.D.DM</h3>
-								<span class="position mb-2">Consultant Cardiologist </span>
-								<div class="faded">
-									<label style="color:rgb(23, 84, 218);" onclick="doc('doc4'); ">Know More</label>
-									<p style="text-align: justify;" id="doc4"></p>								<ul class="ftco-social text-center">
-		                <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-		              </ul>
-	              </div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						<div class="staff">
-							<div class="img-wrap d-flex align-items-stretch">
 
-								<img src="images/Dr. M.Mani Malar.jpg" alt="Dr. M.Mani Malar" class="img align-self-stretch" />
-
-							</div>
-							<div class="text pt-3 text-center">
-								<h3>Dr.M.Mani Malar MBBS DGO</h3>
-								<span class="position mb-2">Consultant gynaecologist</span>
-								<div class="faded">
-									<p>Assisted reproductive Medicine Consultant</p>
-									<label style="color:rgb(23, 84, 218);" onclick="doc('doc5'); ">Know More</label>
-									<p style="text-align: justify;" id="doc5"></p>
-									<ul class="ftco-social text-center">
-								<li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-								<li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-								<li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-								<li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-		              	</ul>
-	              				</div>
-							</div>
-						</div>
-					</div>
-					
-
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						<div class="staff">
-							<div class="img-wrap d-flex align-items-stretch">
-								<img src="images/Dr. B.Ramya.JPG" alt="Dr. B.Ramya" class="img align-self-stretch" />
-
-							</div>
-							<div class="text pt-3 text-center">
-								<h3>Dr. B.Ramya MBBS D.Diab</h3>
-								<span class="position mb-2">Diabetologist and In House Sonologist
-									</span>
-								<div class="faded">
-									<label style="color:rgb(23, 84, 218);" onclick="doc('doc6'); ">Know More</label>
-									<p style="text-align: justify;" id="doc6"></p>								<ul class="ftco-social text-center">
-		                <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-		              </ul>
-	              </div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 col-lg-3 ftco-animate">
-						<div class="staff">
-							<div class="img-wrap d-flex align-items-stretch">
-								<img src="images/Dr. R.Umamaheswari.jpg" alt="Dr. R. Umamaheswari" class="img align-self-stretch" />
-
-							</div>
-							<div class="text pt-3 text-center">
-								<h3>Dr. R.Umamaheswari</h3>
-								<span class="position mb-2">Consultant Paediatrician
-									</span>
-								<div class="faded">
-									<label style="color:rgb(23, 84, 218);" onclick="doc('doc7'); ">Know More</label>
-									<p style="text-align: justify;" id="doc7"></p>							<ul class="ftco-social text-center">
-		                <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-		                <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-		              </ul>
-	              		</div>
-							</div>
-						</div>
-					</div>
-					
-					
-
-				  <div class="col-md-6 col-lg-3 ftco-animate">
-					<div class="staff">
-						<div class="img-wrap d-flex align-items-stretch">
-						<img src="images/Dr.  Ravindran.jpg" alt="Dr. Ravindran" class="img align-self-stretch" />
-
-						</div>
-						<div class="text pt-3 text-center">
-							<h3>Dr. Ravindran M.S., M. Ch</h3>
-							<span class="position mb-2">Plastic Surgery
-								</span>
-							<div class="faded">
-								<label style="color:rgb(23, 84, 218);" onclick="doc('doc8'); ">Know More</label>
-									<p style="text-align: justify;" id="doc8"></p>							<ul class="ftco-social text-center">
-					<li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-					<li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-					<li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-					<li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-				  </ul>
-					  </div>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-6 col-lg-3 ftco-animate">
-					<div class="staff">
-						<div class="img-wrap d-flex align-items-stretch">
-
-							<img src="images/Dr. P.Mohanraja.jpg" alt="Dr. P.Mohanraja" class="img align-self-stretch" />
-
-						</div>
-						<div class="text pt-3 text-center">
-							<h3>Dr. P.Mohanraja M.S.,M.Ch </h3>
-							<span class="position mb-2">Vascular Surgeon
-								</span>
-							<div class="faded">
-								<label style="color:rgb(23, 84, 218);" onclick="doc('doc9'); ">Know More</label>
-									<p style="text-align: justify;" id="doc9"></p>								<ul class="ftco-social text-center">
-					<li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
-					<li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
-					<li class="ftco-animate"><a href="#"><span class="icon-google-plus"></span></a></li>
-					<li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
-				  </ul>
-					  </div>
-						</div>
-					</div>
-				</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-			</div>
-		</section>
-
-		
-				<script>
-					function doc(docName)
-					{
-						var details="";
-						if(docName=="doc1")
-						{
-							details=" Dr.S.Balasubramanian who is the founder chaiman and Adninistrative head  of the Hospital is also the chief Consultant  and the Head of the Panel of specialists. With  his  basic qualification of M.S, (Master of surgery) in General Surgery and experience in a district hospital he has valuable  surgical experience from 1970.  Subsequently , he has been a Teacher and practicing Urological Surgeon from the year 1975.";
-			
-						}
-						else if(docName=="doc2")
-						{
-							details=" After his and had taken  basic qualification in General Surgery, Dr.Vijay Anand had specialized in Urological Surgery from SEMC, CHENNAI  and had taken hib M.Ch degree from the MGR University"+
-			"<br>In the year2010. since then he has been pracising urological Surgery. He had taken special training in Laparoscopic urological Surgery  from  Masters in the field .cochin. Also, He had special exposure to most modern technological advances in rological surgery from  Nadiad."+
-			"<br>Dr.Vijay  also  shoulders most of the responsibilities of administration of the hospital ably assists the Chairman.";
-			
-						}
-						else if(docName=="doc3")
-						{
-							details=" Dr.SenthilNyagam graduated from Madurai Medical College in 1999"+
-			"<br>He had taken his MD in General Medicine from the Premier Medical Institution in the country namely The Postgraduate Institute of Medical Sciences, Chandigarh in the year 2002. Soon after, being the topper in the All India selection Examinationr he was selected for His  Superspeciality course and acquired DM (Nephrology)  in the year 2006."+
-			"<br>Since then, he has been consultant Nephrologist and Renal Transplant Physician."+
-			"<br>Under his supervision and guidance, Renal replacement therapy is going on successfully for the ……..years at SB Hospital.  With the team of Transplant Surgeons, A large number of Renal transplantation  have been done at SB Hospital.";
-			
-						}
-						else if(docName=="doc4")
-						{
-							details=
-			"Dr.Vijai Ananth  Graduated from Mahatma Gandhi institute of medical college Puducherry in the year……."+
-			"<br>He did his doctorate in cardiology in Sherr-I-Kashmir institute of medical sciences in 2016"+
-			"<br>Since then he is a practicing cardiologist with large number of successful Angiograms & Angioplasties to his credit.";
-						}
-						else if(docName=="doc6")
-						{
-							details="Dr.B.Ramya graduated in the year 2004  from Vinayaga Medical Mission Hospital, Salem."+
-			"<br>She has worked as Clinical  Research  Co-ordinator in..2004 to 2006  at   Post Graduate Institute of Medical Sciences,  Chamdigarh."+
-			"<br>Subsequently she has specialized in Diabetology from Annamalai University in the year 2010."+
-			"<br>She has undergone Training course Thanjavur Medical college in the year2013";
-			
-						}
-						else if(docName=="doc5")
-						{
-							details="Dr.M.Manimalar graduated in the year 2004 and specialized in Obstetrics and Gynaecology in the year 2006 from Annamalai University."+
-			"<br>She had specialized in  Reproductive Medicine  in the year 2014 from chettinadu medical college Chennai."+
-			"<br>Since then she has been devoted in treating infertile couples with very successful results.";
-			
-						}
-						else if(docName=="doc8")
-						{
-							details="Had taken his M.B.B.S. from Thanjavur Medical College"+
-			"<br>Has been a successful General Surgeon for many years at Thanjavur medical college"+
-			"<br>Specialised as a Plastic Surgeon in the year"+
-			"<br>he has long experience in Reconstructive Surgery";
-			
-						}
-						else if(docName=="doc9")
-						{
-							details="Had taken his M.B.B.S degree from Vinayaka missions Medical college in 2008"+
-			"<br>Completed MS General surgery from MMC  in 2013,"+
-			"<br>MCh Vascular surgery in 2018  .  He has special training in endovascular training from Sri chiturai Thirunal institute of medical sciences  & also from Sri Ramachandra medical college Chennai  Trivandrum, He has also had special training in vascular surgery in Gangaram hospital New Delhi, and worked in MS Ramaiaya hospital Banglore in vascular surgery department."+
-			"<br>Since then he has been a successful vascular surgeon with special interest in  repair of aneurysm repair & Diabetic foot management.";
-			
-						}
-			
-			
-						var cars = ["doc1", "doc2", "doc3","doc4", "doc5", "doc6","doc7", "doc8", "doc9"];
-			
-						for(i=0;i<cars.length;i++)
-						{
-							if(cars[i]!=docName)
-							{
-								console.log(cars[i]);
-									document.getElementById(cars[i]).innerHTML = "";
-			
-							}
-						}
-			
-			
-						document.getElementById(docName).innerHTML = details;
-						
-					}
-					
-				</script>
-
-    
   
-				    <div id="footer"></div>
 
   <!-- loader -->
   <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>

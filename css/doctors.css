@@ -1,0 +1,84 @@
+/* =========================================================
+   SB Hospital — Doctors (consultants.html).
+   Builds on site.css and about.css (page banner, crumbs).
+   ========================================================= */
+
+/* ---------- Founder feature ---------- */
+.sb-docs-founder { background: #fff; padding: 48px 0 0; }
+.sb-founder-card {
+  display: grid; gap: 24px; padding: 20px;
+  border: 1px solid var(--sb-line); border-radius: 20px; background: #fff;
+}
+.sb-founder-card img {
+  display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 16px;
+}
+.sb-founder-card .sb-eyebrow { margin-bottom: 8px; }
+.sb-founder-card-name {
+  margin: 0; font-family: "Work Sans", Arial, sans-serif; font-size: clamp(26px, 1.5vw + 20px, 34px);
+  font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--sb-ink);
+}
+.sb-founder-card .sb-quals { margin-top: 6px; }
+.sb-founder-card-role { margin: 6px 0 0; font-size: 16.5px; color: var(--sb-ink); }
+.sb-founder-card-bio { margin: 14px 0 0; max-width: 640px; font-size: 16.5px; line-height: 1.7; color: var(--sb-ink-2); }
+.sb-founder-card .sb-more { margin-top: 16px; }
+
+/* ---------- Consultant cards ---------- */
+.sb-docs { background: #fff; padding: 56px 0 0; }
+.sb-docs .sb-section-head { margin-bottom: 28px; }
+.sb-doc-grid { display: grid; gap: 20px; align-items: start; margin: 0; padding: 0; list-style: none; }
+.sb-doc {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--sb-line); border-radius: 20px; background: #fff;
+}
+.sb-doc img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; background: var(--sb-blue-soft); }
+.sb-doc-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.sb-doc-name { margin: 0; font-family: "Work Sans", Arial, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--sb-ink); }
+.sb-doc-quals { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--sb-blue); }
+.sb-doc-role { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--sb-ink-2); }
+
+/* "Know more": a native disclosure, so it works without JavaScript */
+.sb-doc-more { margin-top: auto; padding-top: 12px; }
+.sb-doc-more summary {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; list-style: none;
+  font-size: 15px; font-weight: 600; color: var(--sb-blue);
+}
+.sb-doc-more summary::-webkit-details-marker { display: none; }
+.sb-doc-more summary:hover { text-decoration: underline; }
+.sb-doc-more summary:focus-visible { outline: 3px solid var(--sb-blue); outline-offset: 2px; border-radius: 4px; }
+.sb-doc-more summary .sb-icon { width: 16px; height: 16px; transform: rotate(90deg); transition: transform .2s ease; }
+.sb-doc-more[open] summary .sb-icon { transform: rotate(-90deg); }
+.sb-doc-more[open] .sb-more-closed, .sb-doc-more:not([open]) .sb-more-open { display: none; }
+.sb-doc-bio { display: grid; gap: 10px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--sb-line); }
+.sb-doc-bio p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--sb-ink-2); }
+
+.sb-docs + .sb-cta { padding-top: 56px; }
+
+/* Phones: photo beside the text so each card stays short */
+@media (max-width: 575.98px) {
+  .sb-doc { display: grid; grid-template-columns: 112px 1fr; align-items: start; }
+  .sb-doc img { width: 112px; height: 140px; aspect-ratio: auto; }
+  .sb-doc-body { padding: 14px 16px 14px; }
+  .sb-doc-more { padding-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .sb-doc-more summary .sb-icon { transition: none; } }
+
+@media (min-width: 576px) {
+  .sb-doc-role { min-height: calc(15px * 1.55 * 3); }
+  .sb-doc-grid { grid-template-columns: repeat(2, 1fr); }
+  .sb-founder-card { grid-template-columns: 220px 1fr; align-items: center; }
+}
+@media (min-width: 768px) {
+  .sb-docs-founder { padding-top: 72px; }
+  .sb-docs { padding-top: 72px; }
+  .sb-docs + .sb-cta { padding-top: 80px; }
+  .sb-doc-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 992px) {
+  .sb-docs-founder { padding-top: 96px; }
+  .sb-founder-card { grid-template-columns: 300px 1fr; gap: 48px; padding: 24px 48px 24px 24px; }
+  .sb-docs { padding-top: 80px; }
+  .sb-doc-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .sb-docs + .sb-cta { padding-top: 96px; }
+}
