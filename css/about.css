@@ -1,0 +1,97 @@
+/* =========================================================
+   SB Hospital — About page (about-us.html). Builds on site.css.
+   ========================================================= */
+
+/* ---------- Page banner (reusable for other inner pages) ---------- */
+.sb-page-banner { background: var(--sb-blue-soft); padding: 28px 0 40px; }
+.sb-page-banner-grid { display: grid; gap: 28px; align-items: center; }
+.sb-crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; color: var(--sb-ink-2); }
+.sb-crumbs li + li::before { content: "›"; margin-right: 8px; color: var(--sb-ink-2); }
+.sb-crumbs a { color: var(--sb-blue); text-decoration: none; }
+.sb-crumbs a:hover { text-decoration: underline; }
+.sb-crumbs [aria-current] { font-weight: 500; }
+.sb-page-title {
+  margin: 0 0 14px;
+  font-family: "Work Sans", Arial, sans-serif; font-size: clamp(32px, 3vw + 18px, 48px);
+  font-weight: 700; line-height: 1.12; letter-spacing: -.025em; color: var(--sb-ink);
+}
+.sb-page-lead { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.65; color: var(--sb-ink-2); }
+.sb-page-banner-img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border-radius: 20px; box-shadow: 0 2px 4px rgba(20, 32, 46, .04), 0 20px 44px rgba(20, 32, 46, .12);
+}
+
+/* ---------- Our story ---------- */
+.sb-story { background: #fff; padding: 56px 0; }
+.sb-story-grid { display: grid; gap: 20px; }
+.sb-story-body { display: grid; gap: 16px; justify-items: start; }
+.sb-story-body p { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--sb-ink-2); }
+.sb-story-body .sb-story-first { font-size: 18px; font-weight: 500; color: var(--sb-ink); }
+.sb-story .sb-more { margin-top: 0; }
+
+/* ---------- Founder ---------- */
+.sb-founder-sec { background: var(--sb-blue-soft); padding: 56px 0; }
+.sb-founder-grid { display: grid; gap: 32px; align-items: start; }
+.sb-founder-img {
+  display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%;
+  border-radius: 20px; box-shadow: 0 2px 4px rgba(20, 32, 46, .04), 0 20px 44px rgba(20, 32, 46, .12);
+}
+.sb-quals { margin: 8px 0 0; font-size: 16px; font-weight: 600; color: var(--sb-blue); }
+
+.sb-timeline { margin: 24px 0 0; padding: 0; list-style: none; }
+.sb-timeline li {
+  position: relative; padding: 0 0 22px 36px;
+  font-size: 16px; line-height: 1.6; color: var(--sb-ink-2);
+}
+.sb-timeline li::before {          /* dot */
+  content: ""; position: absolute; left: 2px; top: 5px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--sb-blue);
+}
+.sb-timeline li::after {           /* line to the next dot */
+  content: ""; position: absolute; left: 8px; top: 21px; bottom: 0;
+  width: 2px; background: var(--sb-line);
+}
+.sb-timeline li:last-child { padding-bottom: 0; }
+.sb-timeline li:last-child::before { background: var(--sb-blue); }
+.sb-timeline li:last-child::after { display: none; }
+.sb-tl-year {
+  display: block; margin-bottom: 2px;
+  font-family: "Work Sans", Arial, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--sb-blue);
+}
+
+/* ---------- Leadership ---------- */
+.sb-leaders { background: #fff; padding: 56px 0 0; }
+.sb-person {
+  display: grid; gap: 20px; align-items: center;
+  padding: 20px; border: 1px solid var(--sb-line); border-radius: 20px; background: #fff;
+}
+.sb-person img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 25%;
+  border-radius: 16px;
+}
+.sb-person-name { margin: 0; font-family: "Work Sans", Arial, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--sb-ink); }
+.sb-person-roles { margin: 10px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.7; color: var(--sb-ink-2); }
+
+/* The call-to-action panel follows on white; give it the same top spacing as on the homepage. */
+.sb-leaders + .sb-cta { padding-top: 56px; }
+
+@media (min-width: 576px) {
+  .sb-person { grid-template-columns: 240px 1fr; gap: 28px; padding: 24px; }
+}
+@media (min-width: 768px) {
+  .sb-page-banner { padding: 40px 0 56px; }
+  .sb-story, .sb-founder-sec { padding: 80px 0; }
+  .sb-leaders { padding-top: 80px; }
+  .sb-leaders + .sb-cta { padding-top: 80px; }
+}
+@media (min-width: 992px) {
+  .sb-page-banner { padding: 48px 0 64px; }
+  .sb-page-banner-grid { grid-template-columns: 1fr 520px; gap: 64px; }
+  .sb-story, .sb-founder-sec { padding: 96px 0; }
+  .sb-story-grid { grid-template-columns: 440px 1fr; gap: 64px; }
+  .sb-founder-grid { grid-template-columns: 420px 1fr; gap: 64px; }
+  .sb-leaders { padding-top: 96px; }
+  .sb-leaders + .sb-cta { padding-top: 96px; }
+  .sb-person { grid-template-columns: 280px 1fr; gap: 40px; padding: 24px 40px 24px 24px; }
+}

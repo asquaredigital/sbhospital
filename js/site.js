@@ -1,4 +1,4 @@
-/* SB Hospital — homepage behaviour (index.html only). No dependencies. */
+/* SB Hospital — behaviour for the redesigned pages. No dependencies; every block checks its elements exist. */
 (function () {
   'use strict';
 
