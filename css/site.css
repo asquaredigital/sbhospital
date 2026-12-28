@@ -14,6 +14,9 @@
   --sb-wrap: 1200px;
 }
 
+/* Keep the shared chrome in Work Sans even on pages that set their own body font (womensday26.html) */
+.sb-skip, .sb-topbar, .sb-header, .sb-footer { font-family: "Work Sans", Arial, sans-serif; }
+
 .sb-wrap { width: 100%; max-width: var(--sb-wrap); margin: 0 auto; padding: 0 20px; }
 @media (min-width: 768px) { .sb-wrap { padding: 0 32px; } }
 
