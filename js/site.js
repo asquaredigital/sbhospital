@@ -159,6 +159,58 @@
     showLang(fromHash || langBtns[0]);
   }
 
+  // ---- Contact form: checks fields, then posts to contactform.php, which replies "OK" or an error message ----
+  var contactForm = document.querySelector('[data-sb-contact]');
+  if (contactForm && window.fetch && window.FormData) {
+    var status = contactForm.querySelector('.sb-form-status');
+    var submit = contactForm.querySelector('.sb-form-submit');
+    var fieldMsg = function (el) {
+      var l = el.labels[0].textContent.toLowerCase();
+      if (el.validity.valueMissing) return 'Please fill in ' + (l.indexOf('your') === 0 ? l : 'the ' + l) + '.';
+      if (el.validity.typeMismatch) return 'Please enter a valid email address.';
+      if (el.validity.tooShort) return el.labels[0].textContent + ' is too short.';
+      return '';
+    };
+    var showError = function (el, msg) {
+      var id = el.id + '-error', p = document.getElementById(id);
+      if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); if (p) p.remove(); return; }
+      if (!p) { p = document.createElement('p'); p.id = id; p.className = 'sb-field-error'; el.parentNode.appendChild(p); }
+      p.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id);
+    };
+    var fields = Array.prototype.slice.call(contactForm.querySelectorAll('input, textarea'));
+    fields.forEach(function (el) {
+      el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) showError(el, fieldMsg(el)); });
+    });
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      fields.forEach(function (el) {
+        el.value = el.value.trim() ? el.value : '';
+        var msg = fieldMsg(el); showError(el, msg);
+        if (msg && !firstBad) firstBad = el;
+      });
+      if (firstBad) { firstBad.focus(); return; }
+      status.className = 'sb-form-status'; status.textContent = 'Sending…'; submit.disabled = true;
+      fetch(contactForm.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        body: new URLSearchParams(new FormData(contactForm))
+      }).then(function (r) { return r.text(); }).then(function (txt) {
+        if (txt.trim() === 'OK') {
+          status.className = 'sb-form-status is-ok';
+          status.textContent = 'Thank you. Your message has been sent.';
+          contactForm.reset();
+        } else {
+          status.className = 'sb-form-status is-error';
+          status.textContent = txt.trim() || 'Sorry, the message could not be sent. Please call us instead.';
+        }
+      }).catch(function () {
+        status.className = 'sb-form-status is-error';
+        status.textContent = 'Sorry, the message could not be sent. Please call us instead.';
+      }).then(function () { submit.disabled = false; });
+    });
+  }
+
   // ---- Photo dialogs (News & events): a button with data-sb-gallery opens <dialog id> ----
   Array.prototype.slice.call(document.querySelectorAll('[data-sb-gallery]')).forEach(function (btn) {
     var dlg = document.getElementById(btn.getAttribute('data-sb-gallery'));

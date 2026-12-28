@@ -700,5 +700,7 @@
   .sb-topbar-inner > .sb-topbar-item:nth-child(2) { display: none; }
   .sb-topbar-item { white-space: nowrap; }
   .sb-header .sb-brand-tag { display: none; }
-  .sb-nav a { padding: 10px 8px; }
+  .sb-nav a { padding: 10px 6px; font-size: 15px; }
+  .sb-actions .sb-btn--solid { padding: 10px 16px; font-size: 15px; }
+  .sb-actions { gap: 8px; }
 }
