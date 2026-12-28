@@ -106,3 +106,32 @@
   .sb-grew { position: sticky; top: 112px; padding: 32px; }
   .sb-history + .sb-cta, .sb-reasons + .sb-cta { padding-top: 80px; }
 }
+
+/* ---------- Treatments page (treatment.html) ---------- */
+/* Same panels as the homepage tabs, all shown at once, with a jump bar that stays under the header. */
+.sb-treat--page { padding: 8px 0 56px; }
+.sb-jump {
+  position: sticky; top: 72px; z-index: 5;
+  margin: 0 -20px 16px; padding: 12px 20px;
+  background: var(--sb-blue-soft);
+}
+.sb-jump ul { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.sb-jump ul::-webkit-scrollbar { display: none; }
+.sb-jump .sb-tab { display: inline-flex; white-space: nowrap; text-decoration: none; }
+.sb-jump .sb-tab:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+.sb-treat--page .sb-panel { scroll-margin-top: 150px; }
+.sb-treat--page .sb-panel + .sb-panel { margin-top: 24px; }
+.sb-treat--page .sb-treat-list { margin-bottom: 0; }
+/* The banner and this section share the same background: no gap between them. */
+.sb-page-banner + .sb-treat--page { margin-top: -1px; }
+
+@media (min-width: 768px) {
+  .sb-treat--page { padding-bottom: 80px; }
+  .sb-jump { margin: 0 -32px 16px; padding: 14px 32px; }
+  .sb-jump ul { flex-wrap: wrap; overflow: visible; }
+}
+@media (min-width: 992px) {
+  .sb-jump { top: 80px; }
+  .sb-treat--page { padding-bottom: 96px; }
+  .sb-treat--page .sb-panel { scroll-margin-top: 160px; }
+}
