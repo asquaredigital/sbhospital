@@ -51,11 +51,6 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=3663752630377678&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Facebook Pixel Code -->
-<script> 
-$(function(){
-  $("#footer").load("footer.html");
-});
-</script> 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11212768397">
 </script>
@@ -92,7 +87,8 @@ $(function(){
 	  <symbol id="sb-i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM22 17.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
 	  <symbol id="sb-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 	  <symbol id="sb-i-microscope" viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
-	  <symbol id="sb-i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+	  <symbol id="sb-i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+	  <symbol id="sb-i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
 	</svg>
 
 	<!-- Section 1: header. Top strip shows on desktop only and scrolls away; the main row stays stuck. -->
@@ -152,7 +148,7 @@ $(function(){
 	  </div>
 	</header>
 
-	<!-- Section 2: hero slider. Text sits beside (desktop) or below (mobile) the photo, never on top of it. -->
+	<!-- Section 2: hero slider. Full-width dark-blue band; the photo bleeds to the right edge (desktop) or sits full width above the text (mobile). Text never sits on the photo itself. -->
 	<main id="sb-main" tabindex="-1">
 	<section class="sb-hero sb-slider" aria-roledescription="carousel" aria-label="SB Hospital highlights">
 	  <div class="sb-wrap">
@@ -175,7 +171,7 @@ $(function(){
 	            </ul>
 	          </div>
 	          <div class="sb-hero-media">
-	            <img src="images/home/hospital-800.jpg" srcset="images/home/hospital-800.jpg 800w, images/home/hospital-1600.jpg 1536w" sizes="(min-width: 992px) 680px, 100vw" width="1536" height="1024" alt="The SB Hospital building" fetchpriority="high">
+	            <img src="images/home/hospital-800.jpg" srcset="images/home/hospital-800.jpg 800w, images/home/hospital-1600.jpg 1536w" sizes="(min-width: 992px) 64vw, 100vw" width="1536" height="1024" alt="The SB Hospital building" fetchpriority="high">
 	          </div>
 	        </div>
 	      </div>
@@ -192,7 +188,7 @@ $(function(){
 	            </div>
 	          </div>
 	          <div class="sb-hero-media">
-	            <img src="images/home/slide-urology-800.jpg" srcset="images/home/slide-urology-800.jpg 800w, images/home/slide-urology-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="An older couple sitting together outdoors, smiling" loading="lazy">
+	            <img src="images/home/slide-urology-800.jpg" srcset="images/home/slide-urology-800.jpg 800w, images/home/slide-urology-1400.jpg 1400w" sizes="(min-width: 992px) 64vw, 100vw" width="1400" height="933" alt="An older couple sitting together outdoors, smiling" loading="lazy">
 	          </div>
 	        </div>
 	      </div>
@@ -209,7 +205,7 @@ $(function(){
 	            </div>
 	          </div>
 	          <div class="sb-hero-media">
-	            <img src="images/home/slide-nephrology-800.jpg" srcset="images/home/slide-nephrology-800.jpg 800w, images/home/slide-nephrology-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="An older man caring for his wife, who is wrapped in a shawl" loading="lazy">
+	            <img src="images/home/slide-nephrology-800.jpg" srcset="images/home/slide-nephrology-800.jpg 800w, images/home/slide-nephrology-1400.jpg 1400w" sizes="(min-width: 992px) 64vw, 100vw" width="1400" height="933" alt="An older man caring for his wife, who is wrapped in a shawl" loading="lazy">
 	          </div>
 	        </div>
 	      </div>
@@ -226,7 +222,7 @@ $(function(){
 	            </div>
 	          </div>
 	          <div class="sb-hero-media">
-	            <img src="images/home/slide-fertility-800.jpg" srcset="images/home/slide-fertility-800.jpg 800w, images/home/slide-fertility-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="Parents lying with their baby, smiling" loading="lazy">
+	            <img src="images/home/slide-fertility-800.jpg" srcset="images/home/slide-fertility-800.jpg 800w, images/home/slide-fertility-1400.jpg 1400w" sizes="(min-width: 992px) 64vw, 100vw" width="1400" height="933" alt="Parents lying with their baby, smiling" loading="lazy">
 	          </div>
 	        </div>
 	      </div>
@@ -243,7 +239,7 @@ $(function(){
 	            </div>
 	          </div>
 	          <div class="sb-hero-media">
-	            <img src="images/home/slide-cardiology-800.jpg" srcset="images/home/slide-cardiology-800.jpg 800w, images/home/slide-cardiology-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="Hands holding a red heart next to a stethoscope" loading="lazy">
+	            <img src="images/home/slide-cardiology-800.jpg" srcset="images/home/slide-cardiology-800.jpg 800w, images/home/slide-cardiology-1400.jpg 1400w" sizes="(min-width: 992px) 64vw, 100vw" width="1400" height="933" alt="Hands holding a red heart next to a stethoscope" loading="lazy">
 	          </div>
 	        </div>
 	      </div>
@@ -272,44 +268,61 @@ $(function(){
 	  </div>
 	</section>
 
-	<!-- Section 3: services. Four equal-height cards; Emergency Care is the one blue card. -->
-	<section class="sb-services" aria-labelledby="sb-services-title">
-	  <div class="sb-wrap">
-	    <div class="sb-section-head">
-	      <div>
-	        <p class="sb-eyebrow">Why SB Hospital</p>
-	        <h2 class="sb-section-title" id="sb-services-title">Specialist care, around the clock</h2>
-	      </div>
-	      <p class="sb-section-intro">One hospital for urology, kidney, fertility and heart care, with emergency and ICU support 24 hours a day.</p>
-	    </div>
-	    <ul class="sb-cards">
-	      <li class="sb-card">
-	        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-stethoscope"/></svg></span>
-	        <h3>Qualified Doctors</h3>
-	        <p>Highly experienced doctors in urology, nephrology, fertility and cardiology ensure accurate diagnosis and successful treatment.</p>
-	        <a class="sb-more" href="consultants.html">Meet our doctors <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
-	      </li>
-	      <li class="sb-card sb-card--emphasis">
-	        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-siren"/></svg></span>
-	        <h3>Emergency Care</h3>
-	        <p>Critically ill patients get immediate attention through our rapid-response emergency team.</p>
-	        <a class="sb-more" href="tel:+917094440531">Call +91 70944 40531 <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg></a>
-	      </li>
-	      <li class="sb-card">
-	        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-layers"/></svg></span>
-	        <h3>Super Speciality</h3>
-	        <p>Kidney care, diabetes management, heart care and fertility treatment, all in one trusted hospital.</p>
-	        <a class="sb-more" href="treatment.html">View treatments <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
-	      </li>
-	      <li class="sb-card">
-	        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-clock"/></svg></span>
-	        <h3>24-Hour Services</h3>
-	        <p>A fully equipped ICU and critical care unit with advanced monitoring, open round the clock.</p>
-	        <a class="sb-more" href="facilities.html">See facilities <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
-	      </li>
-	    </ul>
-	  </div>
-	</section>
+	<!-- Section 3: why choose us. Six equal-height cards; Emergency care is the one blue card. -->
+<section class="sb-services" aria-labelledby="sb-services-title">
+  <div class="sb-wrap">
+    <div class="sb-section-head">
+      <div>
+        <p class="sb-eyebrow">Why choose us</p>
+        <h2 class="sb-section-title" id="sb-services-title">Why patients choose SB Hospital</h2>
+      </div>
+      <div class="sb-section-aside">
+        <p class="sb-section-intro">Experienced specialists, modern equipment and care that continues after you go home.</p>
+        <p class="sb-lang-links">
+          <a class="sb-more" href="why-choose-us.html">Read the full page <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+        </p>
+      </div>
+    </div>
+    <ul class="sb-cards sb-cards--3">
+      <li class="sb-card">
+        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-stethoscope"/></svg></span>
+        <h3>Experienced specialists</h3>
+        <p>Senior in-house urologists, nephrologists, diabetologists, cardiologists and ICU specialists, with a panel of experts in other fields.</p>
+        <a class="sb-more" href="consultants.html">Meet our doctors <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+      </li>
+      <li class="sb-card sb-card--emphasis">
+        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-siren"/></svg></span>
+        <h3>Emergency care</h3>
+        <p>Rapid attention for acutely ill patients, with a well-equipped ICU and specialists in emergency medicine and anaesthesia.</p>
+        <a class="sb-more" href="tel:+917094440531">Call +91 70944 40531 <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg></a>
+      </li>
+      <li class="sb-card">
+        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-microscope"/></svg></span>
+        <h3>High-technology diagnostics</h3>
+        <p>Digital X-ray, CT scan, high-end ultrasound, uroflow and urodynamics, and a fully automated clinical laboratory.</p>
+        <a class="sb-more" href="why-choose-us.html#technology">See our equipment <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+      </li>
+      <li class="sb-card">
+        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar-check"/></svg></span>
+        <h3>Care after you go home</h3>
+        <p>Once you are well enough to go home, you can rest assured of the best follow-up care.</p>
+        <a class="sb-more" href="why-choose-us.html#post">Read more <span class="sb-sr-only">about follow-up care</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+      </li>
+      <li class="sb-card">
+        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-shield"/></svg></span>
+        <h3>Your safety comes first</h3>
+        <p>Built to safety norms with wide corridors, ramps, lifts and emergency exits. Regular fire drills and strict hygiene.</p>
+        <a class="sb-more" href="why-choose-us.html">Read more <span class="sb-sr-only">about safety</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+      </li>
+      <li class="sb-card">
+        <span class="sb-card-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg></span>
+        <h3>Easy to reach</h3>
+        <p>In the centre of Thanjavur on Medical College Road, about 2 km from both bus stands and the railway station.</p>
+        <a class="sb-more" href="https://www.google.com/maps/search/?api=1&amp;query=SB+Hospital+Rajappa+Nagar+Medical+College+Road+Thanjavur" target="_blank" rel="noopener">Get directions <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+      </li>
+    </ul>
+  </div>
+</section>
 
 		
 <section class="sb-about" aria-labelledby="sb-about-title">
@@ -326,27 +339,9 @@ $(function(){
         <p class="sb-eyebrow">About SB Hospital</p>
         <h2 class="sb-section-title" id="sb-about-title">The first urology and nephrology hospital in Tamil Nadu</h2>
         <p class="sb-about-lead">Since 1990 we have been the referral centre for urology, nephrology and male infertility across Thanjavur, Tiruvarur, Nagapattinam, Pudukkottai, Ariyalur and Karaikal.</p>
-        <ul class="sb-reasons">
-          <li class="sb-reason">
-            <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-microscope"/></svg></span>
-            <div>
-              <h3>High-technology diagnostics</h3>
-              <p>Modern equipment and infrastructure for accurate, early diagnosis.</p>
-              <a class="sb-more" href="why-choose-us.html#technology">Read more <span class="sb-sr-only">about our diagnostics</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
-            </div>
-          </li>
-          <li class="sb-reason">
-            <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-award"/></svg></span>
-            <div>
-              <h3>Experienced specialists</h3>
-              <p>Senior in-house urologists, nephrologists, cardiologists and ICU specialists.</p>
-              <a class="sb-more" href="why-choose-us.html#Experience">Read more <span class="sb-sr-only">about our specialists</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
-            </div>
-          </li>
-        </ul>
+        <p class="sb-about-lead">Our founder, Dr. S. Balasubramanian, started the Department of Urology at Thanjavur Medical College in 1978, then left government service in 1986 to build SB Hospital.</p>
         <div class="sb-about-ctas">
           <a class="sb-btn sb-btn--line" href="about-us.html">Read our story</a>
-          <a class="sb-more" href="why-choose-us.html">Why patients choose us <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -557,7 +552,51 @@ $(function(){
 
 		</main>
 
-		<div id="footer"></div>
+<footer class="sb-footer">
+  <div class="sb-wrap">
+    <div class="sb-footer-cols">
+      <div class="sb-footer-about">
+        <a class="sb-brand sb-brand--light" href="index.html">
+          <img src="images/logo.png" alt="SB Hospital logo" width="56" height="56" loading="lazy">
+          <span>
+            <span class="sb-brand-name">SB Hospital</span>
+            <span class="sb-brand-tag">Thanjavur · Since 1990</span>
+          </span>
+        </a>
+        <p>Tertiary referral centre for urology, nephrology and male infertility for Thanjavur, Tiruvarur, Nagapattinam, Pudukkottai, Ariyalur and Karaikal districts.</p>
+        <p class="sb-footer-open"><span aria-hidden="true"></span>Open 24/7 · Emergency &amp; dialysis</p>
+      </div>
+      <nav class="sb-footer-links" aria-labelledby="sb-footer-explore">
+        <h2 class="sb-footer-head" id="sb-footer-explore">Explore</h2>
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about-us.html">About</a></li>
+          <li><a href="why-choose-us.html">Why choose us</a></li>
+          <li><a href="consultants.html">Doctors</a></li>
+          <li><a href="treatment.html">Treatments</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="news-events.html">News &amp; events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="sb-footer-contact">
+        <h2 class="sb-footer-head">Contact</h2>
+        <address>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=SB+Hospital+Rajappa+Nagar+Medical+College+Road+Thanjavur" target="_blank" rel="noopener">Rajappa Nagar, Medical College Road, Thanjavur 613007</a></p>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg><span><a href="tel:+917094440531">+91 70944 40531</a><br><a href="tel:+917094440532">+91 70944 40532</a></span></p>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-mail"/></svg><a href="mailto:sbhospital1990@gmail.com">sbhospital1990@gmail.com</a></p>
+        </address>
+        <a class="sb-btn sb-btn--white" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+      </div>
+    </div>
+    <div class="sb-footer-bar">
+      <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+      <p>© 2026 S.B Hospital. All rights reserved.</p>
+      <p>Designed by <a href="https://asquare.tech" target="_blank" rel="noopener">ASQUARE DIGITAL SOLUTIONS</a></p>
+    </div>
+  </div>
+</footer>
 
 
   

@@ -332,19 +332,6 @@
 .sb-about-copy .sb-section-title { margin-bottom: 18px; }
 .sb-about-lead { margin: 0 0 28px; font-size: 17px; line-height: 1.7; color: var(--sb-ink-2); }
 
-.sb-reasons { display: grid; gap: 24px; margin: 0 0 32px; padding: 0; list-style: none; }
-.sb-reason { display: flex; align-items: flex-start; gap: 16px; }
-.sb-reason-icon {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 48px; height: 48px; border-radius: 12px;
-  background: #fff; border: 1px solid var(--sb-line); color: var(--sb-blue);
-}
-.sb-reason-icon .sb-icon { width: 22px; height: 22px; }
-.sb-reason h3 {
-  margin: 0 0 6px;
-  font-family: "Work Sans", Arial, sans-serif; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--sb-ink);
-}
-.sb-reason p { margin: 0 0 6px; font-size: 15px; line-height: 1.6; color: var(--sb-ink-2); }
 
 .sb-about-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .sb-about-ctas .sb-more { margin-top: 0; }
@@ -364,9 +351,6 @@
 .sb-stat:nth-child(n+3) { border-top: 1px solid var(--sb-line); }
 .sb-stat:nth-child(even) { border-left: 1px solid var(--sb-line); }
 
-@media (min-width: 576px) {
-  .sb-reasons { grid-template-columns: repeat(2, 1fr); }
-}
 @media (min-width: 768px) { .sb-about { padding: 80px 0; } }
 @media (min-width: 992px) {
   .sb-about { padding: 96px 0; }
@@ -559,3 +543,140 @@
 @media (prefers-reduced-motion: reduce) {
   .sb-event, .sb-event-media img, .sb-event-link .sb-icon { transition: none; }
 }
+
+/* =========================================================
+   Section 8: footer (homepage only; other pages still load
+   footer.html). Columns stack on phones, 3 across from 992px.
+   ========================================================= */
+.sb-footer { background: var(--sb-ink); color: rgba(255, 255, 255, .85); padding: 56px 0 28px; font-size: 15.5px; line-height: 1.6; }
+.sb-footer a:not(.sb-btn) { color: inherit; text-decoration: none; }
+.sb-footer a:not(.sb-btn):hover, .sb-footer a:not(.sb-btn):focus { color: #fff; text-decoration: underline; }
+.sb-footer a:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; border-radius: 4px; }
+.sb-footer p { margin: 0; }
+
+.sb-footer-cols { display: grid; gap: 40px; }
+.sb-brand--light .sb-brand-name { color: #fff; }
+.sb-brand--light .sb-brand-tag { color: rgba(255, 255, 255, .7); }
+.sb-footer .sb-brand:hover, .sb-footer .sb-brand:focus { text-decoration: none; }
+.sb-footer .sb-brand:hover .sb-brand-name { color: #fff; }
+.sb-footer-about { display: grid; gap: 20px; justify-items: start; align-content: start; }
+.sb-footer-about > p { max-width: 420px; color: rgba(255, 255, 255, .75); }
+.sb-footer-open {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08);
+  font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .9);
+}
+.sb-footer-open span { width: 8px; height: 8px; border-radius: 50%; background: #3dc773; }
+
+.sb-footer-head {
+  margin: 0 0 16px;
+  font-family: "Work Sans", Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .6);
+}
+.sb-footer-links ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 40px; margin: 0; padding: 0; list-style: none; }
+.sb-footer-links a { display: inline-block; padding: 2px 0; font-weight: 500; }
+
+.sb-footer-contact address { display: grid; gap: 14px; margin: 0 0 22px; font-style: normal; }
+.sb-footer-contact address p { display: flex; gap: 12px; }
+.sb-footer-contact .sb-icon { width: 18px; height: 18px; margin-top: 3px; opacity: .7; }
+
+.sb-footer-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 14px; color: rgba(255, 255, 255, .6);
+}
+
+@media (min-width: 768px) {
+  .sb-footer { padding: 72px 0 32px; }
+  .sb-footer-cols { grid-template-columns: 1fr 1fr; }
+  .sb-footer-about { grid-column: 1 / -1; }
+}
+@media (min-width: 992px) {
+  .sb-footer { padding: 80px 0 32px; }
+  .sb-footer-cols { grid-template-columns: 1fr 180px 340px; gap: 64px; }
+  .sb-footer-about { grid-column: auto; }
+  .sb-footer-links ul { grid-template-columns: 1fr; gap: 10px; }
+  .sb-footer-bar { margin-top: 56px; }
+}
+
+/* =========================================================
+   Section 2, full-width version (overrides the rules above).
+   Dark-blue band across the whole page. Desktop: the photo fills
+   the right two-thirds out to the screen edge and fades into the
+   blue; text sits on solid blue. Phone/tablet: photo edge to edge
+   on top, text below.
+   ========================================================= */
+.sb-hero {
+  position: relative; overflow: hidden;
+  background: var(--sb-blue-dark); color: #fff;
+  padding: 0 0 36px;
+}
+.sb-hero-grid { gap: 24px; }
+.sb-hero-media { margin: 0 -20px; }
+.sb-hero-media img,
+.sb-slide .sb-hero-media img { aspect-ratio: 16 / 10; border-radius: 0; box-shadow: none; }
+.sb-hero-copy { position: relative; z-index: 1; }
+
+.sb-hero .sb-eyebrow { color: #9cc9f5; }
+.sb-hero-title { color: #fff; }
+.sb-hero-title span { color: #9cc9f5; }
+.sb-hero-lead { color: rgba(255, 255, 255, .88); }
+.sb-hero-trust li { color: rgba(255, 255, 255, .92); }
+.sb-hero-trust .sb-icon { background: #fff; color: var(--sb-blue); }
+
+.sb-hero .sb-btn--solid { background: #fff; border-color: #fff; color: var(--sb-blue); box-shadow: none; }
+.sb-hero .sb-btn--solid:hover, .sb-hero .sb-btn--solid:focus { background: var(--sb-blue-soft); border-color: var(--sb-blue-soft); color: var(--sb-blue-dark); }
+.sb-hero .sb-btn--line { background: transparent; border-color: #fff; color: #fff; }
+.sb-hero .sb-btn--line:hover, .sb-hero .sb-btn--line:focus { background: rgba(255, 255, 255, .12); color: #fff; }
+.sb-hero .sb-btn:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+
+.sb-hero .sb-slider-btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); color: #fff; }
+.sb-hero .sb-slider-btn:hover { background: #fff; border-color: #fff; color: var(--sb-blue); }
+.sb-hero .sb-dot::before { background: rgba(255, 255, 255, .4); }
+.sb-hero .sb-dot:hover::before, .sb-hero .sb-dot[aria-current="true"]::before { background: #fff; }
+
+@media (min-width: 768px) {
+  .sb-hero { padding: 0 0 48px; }
+  .sb-hero-media { margin: 0 -32px; }
+  .sb-hero-media img, .sb-slide .sb-hero-media img { aspect-ratio: 2 / 1; object-position: 50% 45%; }
+}
+
+@media (min-width: 992px) {
+  .sb-hero { padding: 0; }
+  .sb-hero-grid, .sb-slide .sb-hero-grid {
+    grid-template-columns: minmax(0, 520px);
+    min-height: clamp(560px, 72vh, 680px);
+    align-content: center; gap: 0;
+    padding: 64px 0 112px;           /* bottom room for the slider controls */
+  }
+  /* The photo escapes .sb-wrap: positioned against .sb-hero (the nearest positioned ancestor). */
+  .sb-hero-media {
+    position: absolute; top: 0; bottom: 0; right: 0; left: 36%;
+    margin: 0; order: 0;
+  }
+  .sb-hero-media img, .sb-slide .sb-hero-media img {
+    width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 50%;
+  }
+  .sb-hero-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, var(--sb-blue-dark) 0%, rgba(5, 71, 129, .75) 14%, rgba(5, 71, 129, 0) 42%);
+  }
+  .sb-slider-controls {
+    position: absolute; z-index: 2; bottom: 40px; margin: 0;
+    left: max(32px, calc((100% - var(--sb-wrap)) / 2 + 32px));
+  }
+}
+@media (min-width: 1400px) {
+  .sb-hero-media { left: 40%; }
+}
+
+/* Section 3 as "Why choose us": six cards, three per row from 992px. */
+@media (min-width: 992px) {
+  .sb-cards--3 { grid-template-columns: repeat(3, 1fr); }
+}
+.sb-about-lead + .sb-about-lead { margin-top: -12px; }
+
+/* Section 3: links to the full Why choose us page (English). */
+.sb-section-aside { display: grid; gap: 12px; }
+.sb-lang-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; }
+.sb-lang-links .sb-more { margin-top: 0; }
