@@ -122,3 +122,116 @@
 @media (prefers-reduced-motion: reduce) {
   .sb-header, .sb-btn { transition: none; }
 }
+
+/* =========================================================
+   Section 2: Hero
+   Phone/tablet: photo on top, text below on plain background.
+   Desktop (992px+): text left, photo right. Text never overlays the photo.
+   ========================================================= */
+.sb-hero {
+  background: linear-gradient(180deg, var(--sb-blue-soft) 0%, #fff 100%);
+  padding: 20px 0 44px;
+}
+.sb-hero-grid { display: grid; gap: 28px; align-items: center; }
+.sb-hero-media { order: -1; }
+.sb-hero-media img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(20, 32, 46, .04), 0 20px 44px rgba(20, 32, 46, .12);
+}
+
+.sb-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--sb-blue);
+}
+.sb-eyebrow::before { content: ""; width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
+
+.sb-hero-title {
+  margin: 0 0 16px;
+  font-family: "Work Sans", Arial, sans-serif;
+  font-size: clamp(32px, 4.6vw + 12px, 52px);
+  font-weight: 700; line-height: 1.12; letter-spacing: -.025em;
+  color: var(--sb-ink);
+}
+.sb-hero-title span { color: var(--sb-blue); }
+.sb-hero-lead { margin: 0 0 26px; max-width: 560px; font-size: 18px; line-height: 1.65; color: var(--sb-ink-2); }
+
+.sb-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.sb-btn--lg { min-height: 54px; padding: 14px 26px; font-size: 17px; }
+.sb-hero-ctas .sb-btn { flex: 1 1 100%; }
+@media (min-width: 576px) { .sb-hero-ctas .sb-btn { flex: 0 0 auto; } }
+
+.sb-hero-trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+.sb-hero-trust li { display: inline-flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 500; color: var(--sb-ink-2); }
+.sb-hero-trust .sb-icon {
+  width: 22px; height: 22px; padding: 4px; border-radius: 50%;
+  background: var(--sb-blue); color: #fff; stroke-width: 3;
+}
+
+@media (min-width: 768px) {
+  .sb-hero { padding: 32px 0 64px; }
+  .sb-hero-media img { aspect-ratio: 3 / 2; object-position: 50% 45%; }
+}
+@media (min-width: 992px) {
+  .sb-hero { padding: 64px 0 88px; }
+  .sb-hero-grid { grid-template-columns: 0.85fr 1.15fr; gap: 48px; }
+  .sb-hero-media { order: 0; }
+  .sb-hero-media img { aspect-ratio: 4 / 3; object-position: 50% 50%; }
+}
+
+/* Screen-reader-only text */
+.sb-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* =========================================================
+   Section 2 (slider version): all slides share one grid cell,
+   so the section keeps the height of the tallest slide and the
+   page never jumps. Inactive slides are hidden from screen
+   readers and keyboard (visibility: hidden).
+   ========================================================= */
+.sb-slides { display: grid; }
+.sb-slide {
+  grid-area: 1 / 1;
+  opacity: 0; visibility: hidden;
+  transition: opacity .6s ease, visibility 0s linear .6s;
+}
+.sb-slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease, visibility 0s; }
+.sb-slide .sb-hero-grid { height: 100%; align-content: start; }
+@media (min-width: 992px) { .sb-slide .sb-hero-grid { align-content: center; } }
+
+.sb-slider-controls {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 24px;
+}
+@media (min-width: 992px) { .sb-slider-controls { justify-content: flex-start; margin-top: 32px; } }
+.sb-slider-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--sb-line); background: #fff; color: var(--sb-ink); cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.sb-slider-btn:hover { background: var(--sb-blue); border-color: var(--sb-blue); color: #fff; }
+.sb-slider-btn .sb-icon { width: 20px; height: 20px; }
+.sb-slider-pause .sb-icon-play { display: none; }
+.sb-slider-pause.is-paused .sb-icon-play { display: block; fill: currentColor; }
+.sb-slider-pause.is-paused .sb-icon-pause { display: none; }
+
+.sb-slider-dots { display: flex; align-items: center; gap: 4px; padding: 0 4px; }
+.sb-dot {
+  width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sb-dot::before {
+  content: ""; display: block; width: 10px; height: 10px; border-radius: 999px;
+  background: #b9c6d6; transition: width .3s, background-color .3s;
+}
+.sb-dot:hover::before { background: var(--sb-blue); }
+.sb-dot[aria-current="true"] { width: 40px; }
+.sb-dot[aria-current="true"]::before { width: 28px; background: var(--sb-blue); }
+
+.sb-slider-btn:focus-visible, .sb-dot:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-slide, .sb-slide.is-active { transition: none; }
+}

@@ -81,6 +81,12 @@ $(function(){
 	  <symbol id="sb-i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
 	  <symbol id="sb-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 	  <symbol id="sb-i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+	  <symbol id="sb-i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+	  <symbol id="sb-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+	  <symbol id="sb-i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+	  <symbol id="sb-i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+	  <symbol id="sb-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+	  <symbol id="sb-i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
 	</svg>
 
 	<!-- Section 1: header. Top strip shows on desktop only and scrolls away; the main row stays stuck. -->
@@ -140,68 +146,125 @@ $(function(){
 	  </div>
 	</header>
 
-	<div id="sb-main" tabindex="-1"></div>
+	<!-- Section 2: hero slider. Text sits beside (desktop) or below (mobile) the photo, never on top of it. -->
+	<main id="sb-main" tabindex="-1">
+	<section class="sb-hero sb-slider" aria-roledescription="carousel" aria-label="SB Hospital highlights">
+	  <div class="sb-wrap">
+	    <div class="sb-slides" aria-live="off">
 
-    
-    <section class="home-slider owl-carousel">
-		
-      <div class="slider-item" style="background-image:url(images/ok5.jpg);" data-stellar-background-ratio="0.5">
-      	<div class="overlay"></div>
-        <div class="container">
-          <div class="row no-gutters slider-text align-items-center justify-content-start" data-scrollax-parent="true">
-          <div class="col-md-6 text ftco-animate">
-            <h1 class="mb-4">UROLOGY <span>Centre for Urinary Problems</span></h1>
-           <h3 class="subheading">
-  				SB Hospital is the best urology hospital in Thanjavur with 35+ years of expertise in treating kidney stones, urinary problems, prostate issues, and urinary tract infections with advanced technology.
-			</h3>
+	      <div class="sb-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
+	        <div class="sb-hero-grid">
+	          <div class="sb-hero-copy">
+	            <p class="sb-eyebrow">SB Hospital, Thanjavur</p>
+	            <h1 class="sb-hero-title">Urology and kidney care in Thanjavur <span>since 1990</span></h1>
+	            <p class="sb-hero-lead">Urology, nephrology, fertility, sexual health and cardio vascular care under one roof, with 24-hour emergency care, ICU and dialysis.</p>
+	            <div class="sb-hero-ctas">
+	              <a class="sb-btn sb-btn--solid sb-btn--lg" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+	              <a class="sb-btn sb-btn--line sb-btn--lg" href="tel:+917094440531"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg> Call +91 70944 40531</a>
+	            </div>
+	            <ul class="sb-hero-trust">
+	              <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> Open 24/7</li>
+	              <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> 24-hour dialysis</li>
+	              <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> ICMR approved fertility centre</li>
+	            </ul>
+	          </div>
+	          <div class="sb-hero-media">
+	            <img src="images/home/hospital-800.jpg" srcset="images/home/hospital-800.jpg 800w, images/home/hospital-1600.jpg 1536w" sizes="(min-width: 992px) 680px, 100vw" width="1536" height="1024" alt="The SB Hospital building" fetchpriority="high">
+	          </div>
+	        </div>
+	      </div>
 
-            <p><a href="#" class="btn btn-secondary px-4 py-3 mt-3">View More</a></p>
-          </div>
-        </div>
-        </div>
-	</div>
+	      <div class="sb-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+	        <div class="sb-hero-grid">
+	          <div class="sb-hero-copy">
+	            <p class="sb-eyebrow">Urology</p>
+	            <h2 class="sb-hero-title">Centre for Urinary Problems</h2>
+	            <p class="sb-hero-lead">Since 1990, SB Hospital has treated kidney stones, urinary problems, prostate issues and urinary tract infections with advanced technology.</p>
+	            <div class="sb-hero-ctas">
+	              <a class="sb-btn sb-btn--solid sb-btn--lg" href="treatment.html">View more <span class="sb-sr-only">about urology</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+	              <a class="sb-btn sb-btn--line sb-btn--lg" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+	            </div>
+	          </div>
+	          <div class="sb-hero-media">
+	            <img src="images/home/slide-urology-800.jpg" srcset="images/home/slide-urology-800.jpg 800w, images/home/slide-urology-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="An older couple sitting together outdoors, smiling" loading="lazy">
+	          </div>
+	        </div>
+	      </div>
 
-      <div class="slider-item" style="background-image:url(images/ok2.jpg);">
-      	<div class="overlay"></div>
-        <div class="container">
-          <div class="row no-gutters slider-text align-items-center justify-content-start" data-scrollax-parent="true">
-          <div class="col-md-6 text ftco-animate">
-            <h1 class="mb-4">Nephrology <span>Save your Kidneys</span></h1>
-			<h3 class="subheading">
-			With over 35 years of nephrology excellence in Thanjavur, SB Hospital provides early diagnosis and treatment for kidney failure, dialysis care, and chronic renal disorders.
-			</h3>
-            <p><a href="#" class="btn btn-secondary px-4 py-3 mt-3">View More</a></p>
-          </div>
-        </div>
-        </div>
+	      <div class="sb-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+	        <div class="sb-hero-grid">
+	          <div class="sb-hero-copy">
+	            <p class="sb-eyebrow">Nephrology</p>
+	            <h2 class="sb-hero-title">Save your Kidneys</h2>
+	            <p class="sb-hero-lead">Since 1990, SB Hospital has provided early diagnosis and treatment for kidney failure, dialysis care and chronic renal disorders in Thanjavur.</p>
+	            <div class="sb-hero-ctas">
+	              <a class="sb-btn sb-btn--solid sb-btn--lg" href="treatment.html">View more <span class="sb-sr-only">about nephrology</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+	              <a class="sb-btn sb-btn--line sb-btn--lg" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+	            </div>
+	          </div>
+	          <div class="sb-hero-media">
+	            <img src="images/home/slide-nephrology-800.jpg" srcset="images/home/slide-nephrology-800.jpg 800w, images/home/slide-nephrology-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="An older man caring for his wife, who is wrapped in a shawl" loading="lazy">
+	          </div>
+	        </div>
+	      </div>
+
+	      <div class="sb-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+	        <div class="sb-hero-grid">
+	          <div class="sb-hero-copy">
+	            <p class="sb-eyebrow">Fertility</p>
+	            <h2 class="sb-hero-title">Specialist in Thanjavur</h2>
+	            <p class="sb-hero-lead">Advanced fertility treatments for men and women, including IUI and IVF, all in one trusted hospital.</p>
+	            <div class="sb-hero-ctas">
+	              <a class="sb-btn sb-btn--solid sb-btn--lg" href="treatment.html">View more <span class="sb-sr-only">about fertility</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+	              <a class="sb-btn sb-btn--line sb-btn--lg" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+	            </div>
+	          </div>
+	          <div class="sb-hero-media">
+	            <img src="images/home/slide-fertility-800.jpg" srcset="images/home/slide-fertility-800.jpg 800w, images/home/slide-fertility-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="Parents lying with their baby, smiling" loading="lazy">
+	          </div>
+	        </div>
+	      </div>
+
+	      <div class="sb-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+	        <div class="sb-hero-grid">
+	          <div class="sb-hero-copy">
+	            <p class="sb-eyebrow">Cardiology</p>
+	            <h2 class="sb-hero-title">Heart &amp; Vascular Centre in Thanjavur</h2>
+	            <p class="sb-hero-lead">24×7 emergency cardiac care with ICU, ECG, ECHO, Angiogram, TMT &amp; expert cardiologists at SB Hospital, Thanjavur.</p>
+	            <div class="sb-hero-ctas">
+	              <a class="sb-btn sb-btn--solid sb-btn--lg" href="treatment/cardio-vascular/cardio-vascular.html">View more <span class="sb-sr-only">about cardiology</span><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+	              <a class="sb-btn sb-btn--line sb-btn--lg" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+	            </div>
+	          </div>
+	          <div class="sb-hero-media">
+	            <img src="images/home/slide-cardiology-800.jpg" srcset="images/home/slide-cardiology-800.jpg 800w, images/home/slide-cardiology-1400.jpg 1400w" sizes="(min-width: 992px) 680px, 100vw" width="1400" height="933" alt="Hands holding a red heart next to a stethoscope" loading="lazy">
+	          </div>
+	        </div>
+	      </div>
+
+	    </div>
+
+	    <div class="sb-slider-controls">
+	      <button class="sb-slider-btn sb-slider-pause" type="button" aria-label="Pause slides">
+	        <svg class="sb-icon sb-icon-pause" aria-hidden="true"><use href="#sb-i-pause"/></svg>
+	        <svg class="sb-icon sb-icon-play" aria-hidden="true"><use href="#sb-i-play"/></svg>
+	      </button>
+	      <button class="sb-slider-btn sb-slider-prev" type="button" aria-label="Previous slide">
+	        <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-left"/></svg>
+	      </button>
+	      <div class="sb-slider-dots">
+	        <button type="button" class="sb-dot" aria-label="Slide 1: SB Hospital" aria-current="true"></button>
+	        <button type="button" class="sb-dot" aria-label="Slide 2: Urology"></button>
+	        <button type="button" class="sb-dot" aria-label="Slide 3: Nephrology"></button>
+	        <button type="button" class="sb-dot" aria-label="Slide 4: Fertility"></button>
+	        <button type="button" class="sb-dot" aria-label="Slide 5: Cardiology"></button>
+	      </div>
+	      <button class="sb-slider-btn sb-slider-next" type="button" aria-label="Next slide">
+	        <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-chev-right"/></svg>
+	      </button>
+	    </div>
 	  </div>
-	  <div class="slider-item" style="background-image:url(images/ok.jpg);">
-		<div class="overlay"></div>
-	  <div class="container">
-		<div class="row no-gutters slider-text align-items-center justify-content-start" data-scrollax-parent="true">
-		<div class="col-md-6 text ftco-animate">
-		<h1 class="mb-4">Fertility <span>Specialist in Thanjavur</span></h1>
-		<h3 class="subheading">Advanced fertility treatments for men and women, including IUI, IVF – all in one trusted hospital.</h3>
-		  <p><a href="#" class="btn btn-secondary px-4 py-3 mt-3">View More</a></p>
-		</div>
-	  </div>
-	  </div>
-	</div>
-	<div class="slider-item" style="background-image:url(images/ok6.jpg);">
-		<div class="overlay"></div>
-	  <div class="container">
-		<div class="row no-gutters slider-text align-items-center justify-content-start" data-scrollax-parent="true">
-		<div class="col-md-6 text ftco-animate">
-		<h1 class="mb-4">Cardiology <span>Heart & Vascular Centre in Thanjavur</span></h1>
-		<h3 class="subheading">24×7 emergency cardiac care with ICU, ECG, ECHO, Angiogram, TMT & expert cardiologists at SB Hospital, Thanjavur.</h3>
-		  <p><a href="#" class="btn btn-secondary px-4 py-3 mt-3">View More</a></p>
-		</div>
-	  </div>
-	  </div>
-	</div>
-	
-	
-    </section>
+	</section>
 
     <section class="ftco-services ftco-no-pb">
   <div class="container">
@@ -784,6 +847,8 @@ $(function(){
 		</section>
 
 		
+		</main>
+
 		<div id="footer"></div>
 
 

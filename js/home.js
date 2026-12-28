@@ -30,6 +30,72 @@
     else desktop.addListener(onChange);
   }
 
+  // ---- Hero slider ----
+  var slider = document.querySelector('.sb-slider');
+  if (slider) {
+    var slides = slider.querySelectorAll('.sb-slide');
+    var dots = slider.querySelectorAll('.sb-dot');
+    var pauseBtn = slider.querySelector('.sb-slider-pause');
+    var current = 0;
+    var timer = null;
+    var DELAY = 6000;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var userPaused = reduceMotion;   // no automatic rotation if the visitor asked for less motion
+    var hoverPaused = false;
+
+    var show = function (i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
+      dots.forEach(function (d, n) {
+        if (n === current) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+    };
+    var stop = function () { clearInterval(timer); timer = null; };
+    var start = function () {
+      stop();
+      if (!userPaused && !hoverPaused) timer = setInterval(function () { show(current + 1); }, DELAY);
+    };
+    var setUserPaused = function (p) {
+      userPaused = p;
+      pauseBtn.classList.toggle('is-paused', p);
+      pauseBtn.setAttribute('aria-label', p ? 'Play slides' : 'Pause slides');
+      start();
+    };
+
+    slider.querySelector('.sb-slider-next').addEventListener('click', function () { show(current + 1); start(); });
+    slider.querySelector('.sb-slider-prev').addEventListener('click', function () { show(current - 1); start(); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); start(); }); });
+    pauseBtn.addEventListener('click', function () { setUserPaused(!userPaused); });
+
+    // Pause while the mouse is over the slider or keyboard focus is inside it.
+    slider.addEventListener('mouseenter', function () { hoverPaused = true; stop(); });
+    slider.addEventListener('mouseleave', function () { hoverPaused = false; start(); });
+    slider.addEventListener('focusin', function () { hoverPaused = true; stop(); });
+    slider.addEventListener('focusout', function (e) {
+      if (!slider.contains(e.relatedTarget)) { hoverPaused = false; start(); }
+    });
+
+    // Swipe left/right on touch screens; touching the slider stops auto-rotation.
+    var startX = null, startY = null;
+    slider.addEventListener('touchstart', function (e) {
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      var dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        show(current + (dx < 0 ? 1 : -1));
+        setUserPaused(true);
+      }
+      startX = null;
+    }, { passive: true });
+
+    if (reduceMotion) setUserPaused(true);
+    else start();
+  }
+
   // ---- Header: shadow once the page has scrolled ----
   var header = document.querySelector('.sb-header');
   if (header) {
