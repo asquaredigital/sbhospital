@@ -68,15 +68,19 @@
     dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); start(); }); });
     pauseBtn.addEventListener('click', function () { setUserPaused(!userPaused); });
 
-    // Pause while the mouse is over the slider or keyboard focus is inside it.
-    slider.addEventListener('mouseenter', function () { hoverPaused = true; stop(); });
-    slider.addEventListener('mouseleave', function () { hoverPaused = false; start(); });
-    slider.addEventListener('focusin', function () { hoverPaused = true; stop(); });
+    // Pause while keyboard focus is inside the slider. Not on mouse hover: the hero
+    // fills most of the screen, so the cursor is nearly always over it. A mouse click
+    // on a dot or arrow also moves focus, so only keyboard (focus-visible) focus counts.
+    slider.addEventListener('focusin', function (e) {
+      var keyboard = true;
+      try { keyboard = e.target.matches(':focus-visible'); } catch (err) { /* old browser */ }
+      if (keyboard) { hoverPaused = true; stop(); }
+    });
     slider.addEventListener('focusout', function (e) {
       if (!slider.contains(e.relatedTarget)) { hoverPaused = false; start(); }
     });
 
-    // Swipe left/right on touch screens; touching the slider stops auto-rotation.
+    // Swipe left/right on touch screens; a swipe restarts the timer, like the arrows.
     var startX = null, startY = null;
     slider.addEventListener('touchstart', function (e) {
       startX = e.touches[0].clientX; startY = e.touches[0].clientY;
@@ -87,7 +91,7 @@
       var dy = e.changedTouches[0].clientY - startY;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
         show(current + (dx < 0 ? 1 : -1));
-        setUserPaused(true);
+        start();
       }
       startX = null;
     }, { passive: true });
