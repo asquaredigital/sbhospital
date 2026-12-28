@@ -135,6 +135,30 @@
     select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0], false);
   }
 
+  // ---- English | Tamil switch on one page (History) ----
+  // Buttons with aria-pressed show one panel and hide the other.
+  // "#tamil" in the address opens the Tamil text directly.
+  var langSwitch = document.querySelector('[data-sb-lang]');
+  if (langSwitch) {
+    var langBtns = Array.prototype.slice.call(langSwitch.querySelectorAll('button[aria-controls]'));
+    var showLang = function (btn) {
+      langBtns.forEach(function (b) {
+        var on = b === btn;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var panel = document.getElementById(b.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+    };
+    langBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        showLang(b);
+        if (history.replaceState) history.replaceState(null, '', b.dataset.hash ? '#' + b.dataset.hash : location.pathname + location.search);
+      });
+    });
+    var fromHash = langBtns.filter(function (b) { return b.dataset.hash && location.hash === '#' + b.dataset.hash; })[0];
+    showLang(fromHash || langBtns[0]);
+  }
+
   // ---- Header: shadow once the page has scrolled ----
   var header = document.querySelector('.sb-header');
   if (header) {

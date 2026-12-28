@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="Discover why you should choose SB Hospital for your healthcare needs. We offer exceptional medical care, advanced treatments, and compassionate support for all patients.">
+
     <link href="https://fonts.googleapis.com/css?family=Work+Sans:100,200,300,400,500,600,700,800,900" rel="stylesheet">
 
     <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
@@ -26,26 +27,11 @@
     <link rel="stylesheet" href="css/icomoon.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/mycss.css">
-    <style>
-      @font-face
-      {
-        font-family: Latha;
-        src:url(Latha.TTF)
-      }
-      #para3
-      {
-        font-family: Latha;
-      }
-    </style>
-    
-    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
-    <script>
-    $(function(){
-    $("#header").load("header.html");
-    $("#footer").load("footer.html");
-    });
-    </script>
-    <!-- Google tag (gtag.js) -->
+	<link rel="stylesheet" href="css/site.css">
+	<link rel="stylesheet" href="css/about.css">
+	<link rel="stylesheet" href="css/inner.css">
+	<script src="js/site.js" defer></script>
+  <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11212768397">
 </script>
 <script>
@@ -57,122 +43,275 @@
 </script>
   </head>
   <body>
-    <div id="header"><!--Your header.html placeholder--></div>
+	<a class="sb-skip" href="#sb-main">Skip to main content</a>
 
-    <!-- END nav -->
-    
-    <section class="hero-wrap hero-wrap-2" style="background-image: url('images/bg_1.jpg');" data-stellar-background-ratio="0.5">
-      <div class="overlay"></div>
-      <div class="container">
-        <div class="row no-gutters slider-text align-items-center justify-content-center">
-          <div class="col-md-9 ftco-animate text-center">
-            <h1 class="mb-2 bread">Why SB Hospital</h1>
-            <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Why SB Hospital <i class="ion-ios-arrow-forward"></i></span></p>
-          </div>
+	<!-- Icons used by the header -->
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	  <symbol id="sb-i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+	  <symbol id="sb-i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+	  <symbol id="sb-i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+	  <symbol id="sb-i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+	  <symbol id="sb-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+	  <symbol id="sb-i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+	  <symbol id="sb-i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+	  <symbol id="sb-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+	  <symbol id="sb-i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+	  <symbol id="sb-i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+	  <symbol id="sb-i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+	  <symbol id="sb-i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+	  <symbol id="sb-i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+	  <symbol id="sb-i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2zM21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.929 4.929l.707.707M12 12v6"/></symbol>
+	  <symbol id="sb-i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM22 17.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+	  <symbol id="sb-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+	  <symbol id="sb-i-microscope" viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2zM12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
+	  <symbol id="sb-i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+	  <symbol id="sb-i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
+	</svg>
+
+	<!-- Section 1: header. Top strip shows on desktop only and scrolls away; the main row stays stuck. -->
+	<div class="sb-topbar">
+	  <div class="sb-wrap sb-topbar-inner">
+	    <p class="sb-topbar-item">
+	      <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg>
+	      <a href="tel:+917094440531">+91 70944 40531</a>,&nbsp;<a href="tel:+917094440532">+91 70944 40532</a>
+	    </p>
+	    <p class="sb-topbar-item">
+	      <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-mail"/></svg>
+	      <a href="mailto:sbhospital1990@gmail.com">sbhospital1990@gmail.com</a>
+	    </p>
+	    <p class="sb-topbar-item sb-topbar-address">
+	      <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg>
+	      Rajappa Nagar, Medical College Road, Thanjavur - 613007
+	    </p>
+	  </div>
+	</div>
+
+	<header class="sb-header">
+	  <div class="sb-wrap sb-header-inner">
+	    <a class="sb-brand" href="index.html">
+	      <img src="images/logo.png" alt="SB Hospital logo" width="56" height="56">
+	      <span>
+	        <span class="sb-brand-name">SB Hospital</span>
+	        <span class="sb-brand-tag">Thanjavur · Since 1990</span>
+	      </span>
+	    </a>
+
+	    <nav class="sb-nav" id="sb-nav" aria-label="Main">
+	      <ul>
+	        <li><a href="about-us.html" aria-current="page">About</a></li>
+	        <li><a href="consultants.html">Doctors</a></li>
+	        <li><a href="treatment.html">Treatments</a></li>
+	        <li><a href="facilities.html">Facilities</a></li>
+	        <li><a href="news-events.html">Events</a></li>
+	        <li><a href="contact.html">Contact</a></li>
+	        <li class="sb-nav-book"><a class="sb-btn sb-btn--solid" href="contact.html">
+	          <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a></li>
+	      </ul>
+	    </nav>
+
+	    <div class="sb-actions">
+	      <a class="sb-btn sb-btn--line" href="tel:+917094440531">
+	        <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg> Call
+	      </a>
+	      <a class="sb-btn sb-btn--solid" href="contact.html">Book Appointment</a>
+	      <a class="sb-iconbtn sb-iconbtn--call" href="tel:+917094440531" aria-label="Call SB Hospital on +91 70944 40531">
+	        <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg>
+	      </a>
+	      <button class="sb-iconbtn sb-menu-btn" type="button" aria-controls="sb-nav" aria-expanded="false" aria-label="Open menu">
+	        <svg class="sb-icon sb-icon-open" aria-hidden="true"><use href="#sb-i-menu"/></svg>
+	        <svg class="sb-icon sb-icon-close" aria-hidden="true"><use href="#sb-i-close"/></svg>
+	      </button>
+	    </div>
+	  </div>
+	</header>
+
+	<main id="sb-main" tabindex="-1">
+
+<!-- Why choose us. Banner with the hospital's quote and a jump list, then six reasons. Ids Experience, technology, emergency and post are linked from the homepage. -->
+<section class="sb-page-banner" aria-labelledby="sb-page-title">
+  <div class="sb-wrap sb-page-banner-grid sb-page-banner-grid--toc">
+    <div>
+      <nav class="sb-crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">Why choose us</li>
+        </ol>
+      </nav>
+      <h1 class="sb-page-title" id="sb-page-title">Why choose SB Hospital</h1>
+      <p class="sb-page-lead sb-page-quote">“If you want to place your trust in the best health care in Thanjavur, SB Hospital is the most appropriate place.”</p>
+      <nav class="sb-langswitch" aria-label="Language">
+        <a href="why-choose-us.html" lang="en" aria-current="page">English</a>
+        <a href="why-choose-us-tamil.html" lang="ta" hreflang="ta">தமிழ்</a>
+      </nav>
+    </div>
+    <nav class="sb-toc" aria-labelledby="sb-toc-head">
+      <h2 class="sb-toc-head" id="sb-toc-head">On this page</h2>
+      <ul>
+        <li><a href="#Experience"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-stethoscope"/></svg> Experience of the doctors</a></li>
+        <li><a href="#technology"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-microscope"/></svg> High-technology diagnostics</a></li>
+        <li><a href="#emergency"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-siren"/></svg> Emergency treatment</a></li>
+        <li><a href="#post"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar-check"/></svg> Follow-up after treatment</a></li>
+        <li><a href="#safety"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-shield"/></svg> Your safety</a></li>
+        <li><a href="#access"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg> Easy access</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<div class="sb-reasons">
+  <div class="sb-wrap">
+
+    <section class="sb-reason" id="Experience" aria-labelledby="sb-r1">
+      <div class="sb-reason-head">
+        <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-stethoscope"/></svg></span>
+        <h2 class="sb-reason-title" id="sb-r1">Experience of the doctors</h2>
+      </div>
+      <div class="sb-reason-body sb-reason-split">
+        <div>
+          <p>The experience of the doctors determines the success of treatment of any illness. At SB Hospital you have the best team of doctors, nurses and other paramedical staff, well trained and well experienced in their own fields.</p>
+          <p>You have the opportunity to consult top experts in each field, as only the senior-most, well-qualified consultants with adequate experience and expertise in their field are available.</p>
+          <p>In-house consultants such as urologists, nephrologists, diabetologists, cardiologists and intensivists (ICU specialists) are available. A panel of experts in other fields, such as paediatrics, paediatric surgery and plastic surgery, is also available.</p>
+          <p>Highly qualified physicians and surgeons render very good medical and surgical treatment.</p>
         </div>
+        <img class="sb-reason-img" src="images/img1.jpeg" width="864" height="1152" alt="A doctor and a nurse at SB Hospital reading a patient's file" loading="lazy">
       </div>
     </section>
-		
 
+    <section class="sb-reason" id="technology" aria-labelledby="sb-r2">
+      <div class="sb-reason-head">
+        <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-microscope"/></svg></span>
+        <h2 class="sb-reason-title" id="sb-r2">High-technology diagnostic facilities</h2>
+      </div>
+      <div class="sb-reason-body">
+        <p>SB Hospital has the latest, state-of-the-art equipment and infrastructure for all routine investigations, and high-technology equipment for special investigations, such as a clinical laboratory with:</p>
+        <ul class="sb-checklist sb-checklist--2">
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> Fully auto analyser</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> Minividas hormone analyser</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> ABG electrolyte analyser</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> Digital X-ray</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> CT scan</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> High-end ultrasonogram</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> Uroflow and urodynamics</li>
+        </ul>
+      </div>
+    </section>
 
+    <section class="sb-reason" id="emergency" aria-labelledby="sb-r3">
+      <div class="sb-reason-head">
+        <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-siren"/></svg></span>
+        <h2 class="sb-reason-title" id="sb-r3">Emergency treatment facilities</h2>
+      </div>
+      <div class="sb-reason-body">
+        <p>Rapid and quick attention is given when an acutely ill patient is received. The patient is then handed over to the appropriate specialist for detailed investigation and further treatment.</p>
+        <p>For emergency care, well-equipped intensive care wards with very good monitoring facilities are available, with appropriate specialists in emergency medicine and anaesthesiology.</p>
+      </div>
+    </section>
 
-		<section class="ftco-section ftco-no-pt ftc-no-pb">
-			<div class="container">
-				<div class="row no-gutters">
-         
-					<div class="col-md-7 wrap-about py-4 py-md-5 ftco-animate">
-	          
-	          <div id="Experience" class="pl-md-5 ml-md-5 mb-5">
-              <p style="text-align: right; color: rgb(13, 76, 158);"><a href="why-choose-us.html" ><u>English</u></a> &nbsp;|&nbsp;<a href="why-choose-us-tamil.html"><u>Tamil</u></a></p>
+    <section class="sb-reason" id="post" aria-labelledby="sb-r4">
+      <div class="sb-reason-head">
+        <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar-check"/></svg></span>
+        <h2 class="sb-reason-title" id="sb-r4">Post-treatment follow-up</h2>
+      </div>
+      <div class="sb-reason-body">
+        <p>As soon as you are well enough to go home, you can rest assured that you will get the best follow-up care.</p>
+      </div>
+    </section>
 
-				<p>     
-               <i>"If You Want To Lodge Your Trust For The Best Health Care Thanjavur SB Hospital Is The Most Appropriate Place"</i> 
-               </p>
-               <h5><b>Experience Of the Doctors</b></h5>
-                 <p>  Experience Of the Doctors  determines The Success Of Treatment of any Illness. At SB Hospital You Have The Best Team Of Doctors, Nurses And Other Paramedical Staff, well Trained And Well Experienced In Their Own Field.
-              <br>  <img src="images/img1.jpeg" style="height: 40%; width: 40%;">
-                </p> 
+    <section class="sb-reason" id="safety" aria-labelledby="sb-r5">
+      <div class="sb-reason-head">
+        <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-shield"/></svg></span>
+        <h2 class="sb-reason-title" id="sb-r5">Your safety is paramount to us</h2>
+      </div>
+      <div class="sb-reason-body">
+        <ul class="sb-checklist">
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> All mandatory norms for the safety of staff and patients are followed at SB Hospital at all levels.</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> The hospital building is built to all safety norms, including wide corridors, wide ramps, emergency exits and lifts for easy movement of patients.</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> Adequate fire safety measures are provided. Periodic demonstrations and fire drills are carried out.</li>
+          <li><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-check"/></svg> Strict hygiene measures and pollution control measures are followed as per government norms.</li>
+        </ul>
+      </div>
+    </section>
 
-                <p>
-                    You Can Have The Opportunity To Consult Top Experts In Each Field  as Only The senior Most Well Qualified Consultants With Adequate Experience  And Expertise in Their  Field are available.  
-                </p>
-                <p> In House Consultants Such As Urologists, Nephrologist, Diabetologist, Cardiologist,  Intensivists ( Icu specialist)  are Available. Panel Of  Experts In Other  Fields, Such as  ,Paediatrics,  Paediatric  Surgery, Plastic Surgery Are Also Available. 
+    <section class="sb-reason" id="access" aria-labelledby="sb-r6">
+      <div class="sb-reason-head">
+        <span class="sb-reason-icon"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg></span>
+        <h2 class="sb-reason-title" id="sb-r6">Easy access to the hospital</h2>
+      </div>
+      <div class="sb-reason-body">
+        <p>SB Hospital is located at a vantage point in the centre of the city, on Medical College Road close to Membalam. It is just about 2 km from the new bus stand, the old bus stand and the railway station, and can be reached within a few minutes from any of these points.</p>
+        <address class="sb-reason-address">
+          <span>Rajappa Nagar, Medical College Road, Thanjavur 613007</span>
+          <a class="sb-more" href="https://www.google.com/maps/search/?api=1&amp;query=SB+Hospital+Rajappa+Nagar+Medical+College+Road+Thanjavur" target="_blank" rel="noopener">Get directions <svg class="sb-icon" aria-hidden="true"><use href="#sb-i-arrow"/></svg></a>
+        </address>
+      </div>
+    </section>
 
-                </p>
-                <p>       Highly Qualified Physicians And Surgeons Render Very Good Medical  And Surgical Treatment
+  </div>
+</div>
 
-
-                </p>
-              </div>
-              <div id="technology" class="pl-md-5 ml-md-5 mb-5">
-                <h5><b>Sophisticated High Technology Diagnostic Facilities
-                </b></h5>
-                <p> Sb Hospital Has The Latest, State Of Art Equipments And Infrastructure Facilities For All Routine Basic Investigations</p>
-               <p>Also, High Technology Equipments For Special Investigations Such as a Clinical Laboratory With
-                <ul>
-                    <li>Fully Auto Analyzer</li>
-                    <li>Minividas Hormone Analyser</li>
-                    <li>ABG Electrolyte Analyser</li>
-                    <li>Digital X-Ray</li>
-                    <li>Ct Scan</li>
-                    <li>High end Ultrasonogram</li>
-                    <li> Uroflow And Urodynamics </li>
-                    <li>Fully Auto Analyzer</li>
-                    <li>Fully Auto Analyzer</li>
-
-                </ul> 
-                             
-               </p> 
-                </div>
-                <div id="emergency" class="pl-md-5 ml-md-5 mb-5">
-
-               <h5><b>Emergency Treatment Facilities
-            </b></h5>
-           <p>
-            Rapid And Quick Attention Is Given At The Time Of Receiving An Acutely Ill Patient. Then He Or She Will Be Handed Over To The Appropriate Specialist For Detailed Investigation And Further Treatment Procedures</p>
-           <p> To Facilitate Emergency Care, Well Equiped Intensive Care Wards With Very Good Monitoring Facilities available. Apropriate Specialists In Emergency  Medicine And Anesthesiology Are Available      
-           </p> 
-          </div>
-          <div id="post" class="pl-md-5 ml-md-5 mb-5">
-
-           <h5><b>Post Treatment Follow Up
-        </b></h5>
-       <p>
-        As Soon As You Get Well Enough And Go Home You Can Be Rest Assured That You Will Get The Best Follow up Care.
-    </p> 
-    <p>
-    <br>
-      <h5><b>YOUR SEFETY IS PARAMOUNT TO US :</b></h5>
-All Mandatory Norms For Safety Of The Staff And Patients Are  Adhered To At Sb Hospital At All Levels .
-Hospital Building has been built with All Safety Norms Including Wide Corridors, wide ramps Emergency Exit, Lifts Etc,. for easy Movement Of the Patients .
-SB Hospital Has Been Provided with Adequate Fire Safety Measures. Periodic Demonstrations And Fire Drills are Performed.
-Strict Hygienic Measures Are Followed as Per Government Norms. Pollution Control Measures Are Also Followed As 
-Per Norms..</p>
-
-<br>
-
-<h5><b>EASY ACCESS TO THE HOSPITAL:</b></h5>
-S.B.Hospital Is Located At A  Vantage Point In The Centre Of The City, On The Medical College Road Close To The Membalam.
- Just About 2 Km From The New Bus Stand, Old Bus Stand, And Railway Station. 
-Can Be Reached With In A Few Minutes From Any Of These Points.
-
+<section class="sb-cta" aria-labelledby="sb-cta-title">
+  <div class="sb-wrap">
+    <div class="sb-cta-panel">
+      <div class="sb-cta-copy">
+        <p class="sb-eyebrow">Since 1990</p>
+        <h2 class="sb-section-title" id="sb-cta-title">We have a passion for healing and compassion for our patients</h2>
+        <p class="sb-cta-lead">Talk to our urology, nephrology, fertility and heart specialists in Thanjavur. Emergency care and dialysis are open 24 hours a day.</p>
+      </div>
+      <div class="sb-cta-actions">
+        <a class="sb-btn sb-btn--white sb-btn--lg" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+        <a class="sb-btn sb-btn--ghost sb-btn--lg" href="tel:+917094440531"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg> Call +91 70944 40531</a>
+      </div>
     </div>
+  </div>
+</section>
+	</main>
 
-                
-              </div>
-              
-               <div class="row mt-5 pt-2">
-								
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		
-	
-   
+<footer class="sb-footer">
+  <div class="sb-wrap">
+    <div class="sb-footer-cols">
+      <div class="sb-footer-about">
+        <a class="sb-brand sb-brand--light" href="index.html">
+          <img src="images/logo.png" alt="SB Hospital logo" width="56" height="56" loading="lazy">
+          <span>
+            <span class="sb-brand-name">SB Hospital</span>
+            <span class="sb-brand-tag">Thanjavur · Since 1990</span>
+          </span>
+        </a>
+        <p>Tertiary referral centre for urology, nephrology and male infertility for Thanjavur, Tiruvarur, Nagapattinam, Pudukkottai, Ariyalur and Karaikal districts.</p>
+        <p class="sb-footer-open"><span aria-hidden="true"></span>Open 24/7 · Emergency &amp; dialysis</p>
+      </div>
+      <nav class="sb-footer-links" aria-labelledby="sb-footer-explore">
+        <h2 class="sb-footer-head" id="sb-footer-explore">Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about-us.html">About</a></li>
+          <li><a href="why-choose-us.html" aria-current="page">Why choose us</a></li>
+          <li><a href="consultants.html">Doctors</a></li>
+          <li><a href="treatment.html">Treatments</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="news-events.html">News &amp; events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="sb-footer-contact">
+        <h2 class="sb-footer-head">Contact</h2>
+        <address>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-pin"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=SB+Hospital+Rajappa+Nagar+Medical+College+Road+Thanjavur" target="_blank" rel="noopener">Rajappa Nagar, Medical College Road, Thanjavur 613007</a></p>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-phone"/></svg><span><a href="tel:+917094440531">+91 70944 40531</a><br><a href="tel:+917094440532">+91 70944 40532</a></span></p>
+          <p><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-mail"/></svg><a href="mailto:sbhospital1990@gmail.com">sbhospital1990@gmail.com</a></p>
+        </address>
+        <a class="sb-btn sb-btn--white" href="contact.html"><svg class="sb-icon" aria-hidden="true"><use href="#sb-i-calendar"/></svg> Book Appointment</a>
+      </div>
+    </div>
+    <div class="sb-footer-bar">
+      <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+      <p>© 2026 S.B Hospital. All rights reserved.</p>
+      <p>Designed by <a href="https://asquare.tech" target="_blank" rel="noopener">ASQUARE DIGITAL SOLUTIONS</a></p>
+    </div>
+  </div>
+</footer>
 
-    <div id="footer"></div>
 
   
 

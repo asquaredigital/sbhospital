@@ -1,0 +1,108 @@
+/* =========================================================
+   SB Hospital — Why choose us (English and Tamil) and History.
+   Builds on site.css and about.css (page banner, crumbs, timeline).
+   ========================================================= */
+
+/* Tamil text: system Tamil fonts first, then the web font. */
+[lang="ta"] { font-family: "Noto Sans Tamil", "Tamil Sangam MN", "Latha", "Work Sans", Arial, sans-serif; }
+
+/* ---------- English | Tamil switch (links or buttons) ---------- */
+.sb-langswitch {
+  display: inline-flex; gap: 0; margin: 22px 0 0; padding: 4px;
+  border: 1px solid var(--sb-line); border-radius: 999px; background: #fff;
+}
+.sb-langswitch a, .sb-langswitch button {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+  border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font: 600 14px/1 "Work Sans", Arial, sans-serif; color: var(--sb-ink); text-decoration: none;
+}
+.sb-langswitch a:hover, .sb-langswitch button:hover { color: var(--sb-blue); }
+.sb-langswitch [aria-current="page"], .sb-langswitch [aria-pressed="true"] { background: var(--sb-blue); color: #fff; }
+.sb-langswitch [aria-current="page"]:hover, .sb-langswitch [aria-pressed="true"]:hover { color: #fff; }
+.sb-langswitch a:focus-visible, .sb-langswitch button:focus-visible { outline: 3px solid var(--sb-blue); outline-offset: 2px; }
+
+/* ---------- Why choose us: banner quote and "On this page" ---------- */
+.sb-page-quote { font-style: italic; }
+.sb-toc {
+  padding: 20px 24px; border: 1px solid var(--sb-line); border-radius: 20px; background: #fff;
+}
+.sb-toc-head {
+  margin: 0 0 6px; font: 600 12px/1.4 "Work Sans", Arial, sans-serif;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--sb-ink-2);
+}
+.sb-toc ul { margin: 0; padding: 0; list-style: none; }
+.sb-toc a {
+  display: flex; align-items: center; gap: 12px; padding: 8px 0;
+  font-size: 15.5px; font-weight: 500; color: var(--sb-ink); text-decoration: none;
+}
+.sb-toc a:hover { color: var(--sb-blue); }
+.sb-toc .sb-icon { width: 18px; height: 18px; color: var(--sb-blue); flex: none; }
+
+/* ---------- Reasons ---------- */
+.sb-reasons { background: #fff; padding: 16px 0 0; }
+.sb-reason { display: grid; gap: 18px; padding: 36px 0; scroll-margin-top: 96px; }
+.sb-reason + .sb-reason { border-top: 1px solid var(--sb-line); }
+.sb-reason-head { display: grid; gap: 14px; justify-items: start; align-content: start; }
+.sb-reason-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 16px; background: var(--sb-blue-soft); color: var(--sb-blue);
+}
+.sb-reason-icon .sb-icon { width: 28px; height: 28px; }
+.sb-reason-title {
+  margin: 0; font-family: "Work Sans", Arial, sans-serif; font-size: 24px; font-weight: 700;
+  line-height: 1.25; letter-spacing: -.01em; color: var(--sb-ink);
+}
+.sb-reason-body { display: grid; gap: 14px; align-content: start; }
+.sb-reason-body p { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--sb-ink-2); }
+.sb-reason-split { display: grid; gap: 24px; }
+.sb-reason-split > div { display: grid; gap: 14px; align-content: start; }
+.sb-reason-img {
+  display: block; width: 100%; max-width: 260px; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 20px; box-shadow: 0 2px 4px rgba(20, 32, 46, .04), 0 16px 36px rgba(20, 32, 46, .10);
+}
+
+.sb-checklist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sb-checklist li { display: flex; gap: 10px; font-size: 16px; line-height: 1.6; color: var(--sb-ink); }
+.sb-checklist .sb-icon { width: 18px; height: 18px; margin-top: 4px; color: var(--sb-blue); flex: none; }
+
+.sb-reason-address { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 0; font-style: normal; }
+.sb-reason-address span { font-weight: 500; color: var(--sb-ink); }
+.sb-reason-address .sb-more { margin: 0; }
+
+/* Tamil page: one block of the existing Tamil text */
+.sb-ta-body p { font-size: 17px; line-height: 1.9; }
+.sb-ta-questions { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sb-ta-questions li { font-size: 19px; font-weight: 600; line-height: 1.6; color: var(--sb-ink); }
+
+.sb-reasons + .sb-cta { padding-top: 40px; }
+
+/* ---------- History ---------- */
+.sb-history { background: #fff; padding: 56px 0 0; }
+.sb-history-grid { display: grid; gap: 40px; align-items: start; }
+.sb-history-text { display: grid; gap: 16px; }
+.sb-history-text p { margin: 0; font-size: 16.5px; line-height: 1.75; color: var(--sb-ink-2); }
+.sb-history-text[lang="ta"] p { font-size: 17px; line-height: 1.95; }
+.sb-history-text .sb-section-title { margin-bottom: 4px; }
+.sb-grew { padding: 28px; border-radius: 20px; background: var(--sb-blue-soft); }
+.sb-grew-title { margin: 0; font-family: "Work Sans", Arial, sans-serif; font-size: 22px; font-weight: 700; color: var(--sb-ink); }
+.sb-grew .sb-timeline { margin-top: 20px; }
+.sb-grew .sb-timeline li { color: var(--sb-ink); font-weight: 500; }
+.sb-grew .sb-timeline li::after { background: #c9dcf0; }
+.sb-history + .sb-cta { padding-top: 56px; }
+
+@media (min-width: 768px) {
+  .sb-reason-split { grid-template-columns: 1fr 220px; gap: 32px; }
+  .sb-checklist--2 { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .sb-history { padding-top: 80px; }
+  .sb-history + .sb-cta, .sb-reasons + .sb-cta { padding-top: 64px; }
+}
+@media (min-width: 992px) {
+  .sb-page-banner-grid--toc { grid-template-columns: 1fr 400px; }
+  .sb-reasons { padding-top: 48px; }
+  .sb-reason { grid-template-columns: 340px 1fr; gap: 64px; padding: 48px 0; }
+  .sb-reason-title { font-size: 26px; }
+  .sb-history { padding-top: 96px; }
+  .sb-history-grid { grid-template-columns: 1fr 400px; gap: 80px; }
+  .sb-grew { position: sticky; top: 112px; padding: 32px; }
+  .sb-history + .sb-cta, .sb-reasons + .sb-cta { padding-top: 80px; }
+}
