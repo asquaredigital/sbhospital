@@ -159,6 +159,17 @@
     showLang(fromHash || langBtns[0]);
   }
 
+  // ---- Photo dialogs (News & events): a button with data-sb-gallery opens <dialog id> ----
+  Array.prototype.slice.call(document.querySelectorAll('[data-sb-gallery]')).forEach(function (btn) {
+    var dlg = document.getElementById(btn.getAttribute('data-sb-gallery'));
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    btn.addEventListener('click', function () { dlg.showModal(); });
+    dlg.querySelector('.sb-gallery-close').addEventListener('click', function () { dlg.close(); });
+    // Click on the dark backdrop (outside the dialog box) closes it.
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { btn.focus(); });
+  });
+
   // ---- Header: shadow once the page has scrolled ----
   var header = document.querySelector('.sb-header');
   if (header) {
