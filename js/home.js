@@ -100,6 +100,41 @@
     else start();
   }
 
+  // ---- Clinical treatments: tabs (WAI-ARIA tabs pattern) ----
+  var tablist = document.querySelector('.sb-tabs');
+  if (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var select = function (tab, moveFocus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      // Arrow keys: focus the new tab and bring it into view in the
+      // sideways-scrolling row on phones (focus() alone may not).
+      if (moveFocus) {
+        tab.focus();
+        if (tab.scrollIntoView && tablist.scrollWidth > tablist.clientWidth) {
+          tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      }
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+    select(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0], false);
+  }
+
   // ---- Header: shadow once the page has scrolled ----
   var header = document.querySelector('.sb-header');
   if (header) {
