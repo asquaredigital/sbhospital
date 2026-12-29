@@ -37,20 +37,42 @@
 .sb-doc-quals { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--sb-blue); }
 .sb-doc-role { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--sb-ink-2); }
 
-/* "Know more": a native disclosure, so it works without JavaScript */
-.sb-doc-more { margin-top: auto; padding-top: 12px; }
-.sb-doc-more summary {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; list-style: none;
-  font-size: 15px; font-weight: 600; color: var(--sb-blue);
+/* "View profile": the button's ::after covers the whole card, so a tap on the photo or name opens the profile too */
+.sb-doc { position: relative; transition: box-shadow .2s ease, border-color .2s ease; }
+.sb-doc:hover { border-color: #c9d6e4; box-shadow: 0 12px 28px rgba(20, 32, 46, .10); }
+.sb-doc-view {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: auto;
+  min-height: 40px; padding: 8px 14px 8px 16px; border: 2px solid var(--sb-blue); border-radius: 999px; background: #fff; cursor: pointer;
+  font: 600 15px/1.2 "Work Sans", Arial, sans-serif; color: var(--sb-blue);
 }
-.sb-doc-more summary::-webkit-details-marker { display: none; }
-.sb-doc-more summary:hover { text-decoration: underline; }
-.sb-doc-more summary:focus-visible { outline: 3px solid var(--sb-blue); outline-offset: 2px; border-radius: 4px; }
-.sb-doc-more summary .sb-icon { width: 16px; height: 16px; transform: rotate(90deg); transition: transform .2s ease; }
-.sb-doc-more[open] summary .sb-icon { transform: rotate(-90deg); }
-.sb-doc-more[open] .sb-more-closed, .sb-doc-more:not([open]) .sb-more-open { display: none; }
-.sb-doc-bio { display: grid; gap: 10px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--sb-line); }
-.sb-doc-bio p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--sb-ink-2); }
+.sb-doc-view::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.sb-doc-view .sb-icon { width: 16px; height: 16px; }
+.sb-doc:hover .sb-doc-view { background: var(--sb-blue); color: #fff; }
+.sb-doc-view:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+.sb-doc-role { margin-bottom: 14px; }
+
+/* Profile pop-up (a native <dialog>, opened by js/site.js) */
+.sb-profile {
+  position: fixed; width: min(920px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; overflow: auto;
+  border: 0; border-radius: 24px; background: #fff; color: var(--sb-ink);
+  box-shadow: 0 24px 64px rgba(20, 32, 46, .3);
+}
+.sb-profile::backdrop { background: rgba(20, 32, 46, .7); }
+.sb-profile-close {
+  position: absolute; top: 14px; right: 14px; z-index: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 1px solid var(--sb-line); border-radius: 50%; background: #fff; color: var(--sb-ink); cursor: pointer;
+}
+.sb-profile-close:hover { border-color: var(--sb-blue); color: var(--sb-blue); }
+.sb-profile-close:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+.sb-profile-body { display: grid; gap: 20px; padding: 24px 20px 24px; }
+.sb-profile-text { padding-right: 8px; }
+.sb-profile-photo { display: block; width: 100%; max-width: 220px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.sb-profile-name { margin: 0; font-family: "Work Sans", Arial, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--sb-ink); }
+.sb-profile-quals { margin: 6px 0 0; font-size: 15px; font-weight: 600; color: var(--sb-blue); }
+.sb-profile-role { margin: 8px 0 0; padding-bottom: 16px; border-bottom: 1px solid var(--sb-line); font-size: 17px; font-weight: 500; line-height: 1.5; color: var(--sb-ink); }
+.sb-profile-bio { display: grid; gap: 12px; margin-top: 16px; }
+.sb-profile-bio p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--sb-ink-2); }
 
 .sb-docs + .sb-cta { padding-top: 56px; }
 
@@ -59,10 +81,11 @@
   .sb-doc { display: grid; grid-template-columns: 112px 1fr; align-items: start; }
   .sb-doc img { width: 112px; height: 140px; aspect-ratio: auto; }
   .sb-doc-body { padding: 14px 16px 14px; }
-  .sb-doc-more { padding-top: 6px; }
+  .sb-doc-role { margin-bottom: 10px; }
+  .sb-doc-view { min-height: 36px; padding: 6px 12px 6px 14px; font-size: 14px; }
 }
 
-@media (prefers-reduced-motion: reduce) { .sb-doc-more summary .sb-icon { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sb-doc { transition: none; } }
 
 @media (min-width: 576px) {
   .sb-doc-role { min-height: calc(15px * 1.55 * 3); }
@@ -70,6 +93,9 @@
   .sb-founder-card { grid-template-columns: 220px 1fr; align-items: center; }
 }
 @media (min-width: 768px) {
+  .sb-profile-body { grid-template-columns: 260px 1fr; gap: 36px; padding: 40px 48px 44px; }
+  .sb-profile-photo { max-width: none; border-radius: 20px; }
+  .sb-profile-name { font-size: 30px; }
   .sb-docs-founder { padding-top: 72px; }
   .sb-docs { padding-top: 72px; }
   .sb-docs + .sb-cta { padding-top: 80px; }
