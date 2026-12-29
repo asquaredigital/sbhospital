@@ -220,7 +220,57 @@
     // Click on the dark backdrop (outside the dialog box) closes it.
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () { btn.focus(); });
+    // A link such as news-events.html#sb-g-karaikal (from the homepage) opens that event's photos.
+    if (location.hash === '#' + dlg.id) { btn.scrollIntoView({ block: 'center' }); dlg.showModal(); }
   });
+
+  // ---- Photo viewer: a.sb-zoom links (href = full image) open in one shared dialog ----
+  var zooms = Array.prototype.slice.call(document.querySelectorAll('a.sb-zoom'));
+  var probe = document.createElement('dialog');
+  if (zooms.length && typeof probe.showModal === 'function') {
+    var svg = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var lb = document.createElement('dialog');
+    lb.className = 'sb-lightbox';
+    lb.setAttribute('aria-label', 'Photo viewer');
+    lb.innerHTML =
+      '<p class="sb-lightbox-count" aria-live="polite"></p>' +
+      '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<button class="sb-lightbox-prev" type="button" aria-label="Previous photo">' + svg('M15 18l-6-6 6-6') + '</button>' +
+      '<button class="sb-lightbox-next" type="button" aria-label="Next photo">' + svg('M9 18l6-6-6-6') + '</button>' +
+      '<button class="sb-lightbox-close" type="button" aria-label="Close">' + svg('M18 6L6 18M6 6l12 12') + '</button>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'), lbCount = lb.querySelector('.sb-lightbox-count');
+    var current = 0, opener = null;
+    if (zooms.length < 2) lb.setAttribute('data-single', '');
+    var show = function (i) {
+      current = (i + zooms.length) % zooms.length;
+      var link = zooms[current], thumb = link.querySelector('img');
+      var alt = thumb ? thumb.getAttribute('alt') : '';
+      lbImg.src = link.getAttribute('href');
+      lbImg.alt = alt;
+      lbCap.textContent = alt;
+      lbCount.textContent = 'Photo ' + (current + 1) + ' of ' + zooms.length;
+    };
+    zooms.forEach(function (link, i) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = link;
+        show(i);
+        lb.showModal();
+        lb.querySelector('.sb-lightbox-close').focus();
+      });
+    });
+    lb.querySelector('.sb-lightbox-prev').addEventListener('click', function () { show(current - 1); });
+    lb.querySelector('.sb-lightbox-next').addEventListener('click', function () { show(current + 1); });
+    lb.querySelector('.sb-lightbox-close').addEventListener('click', function () { lb.close(); });
+    // Clicking the dark area around the photo closes the viewer.
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    lb.addEventListener('close', function () { lbImg.removeAttribute('src'); if (opener) opener.focus(); });
+  }
 
   // ---- Header: shadow once the page has scrolled ----
   var header = document.querySelector('.sb-header');

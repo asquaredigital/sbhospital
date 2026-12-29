@@ -704,3 +704,47 @@
   .sb-actions .sb-btn--solid { padding: 10px 16px; font-size: 15px; }
   .sb-actions { gap: 8px; }
 }
+
+/* ---------- Homepage: master health checkup strip (after Treatments; links to health-checkup.html) ---------- */
+.sb-checkup { background: #fff; padding: 56px 0 0; }
+.sb-checkup-strip { display: grid; gap: 16px; justify-items: start; padding: 24px 20px; border-radius: 24px; background: var(--sb-blue-soft); }
+.sb-checkup-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 16px; background: #fff; color: var(--sb-blue); }
+.sb-checkup-icon .sb-icon { width: 28px; height: 28px; }
+.sb-checkup-text h2 { margin: 0 0 6px; font-family: "Work Sans", Arial, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--sb-ink); }
+.sb-checkup-text p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--sb-ink-2); }
+@media (min-width: 768px) {
+  .sb-checkup { padding-top: 80px; }
+  .sb-checkup-strip { grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 28px 32px; }
+}
+@media (min-width: 992px) {
+  .sb-checkup { padding-top: 96px; }
+  .sb-checkup-text h2 { font-size: 26px; }
+}
+
+/* Social links (footer, and the Contact page) */
+.sb-social { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sb-social a {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255, 255, 255, .1); color: #fff; transition: background-color .2s, color .2s;
+}
+.sb-footer .sb-social a:hover, .sb-footer .sb-social a:focus { background: #fff; color: var(--sb-blue); text-decoration: none; }
+.sb-social svg { width: 20px; height: 20px; fill: currentColor; }
+@media (prefers-reduced-motion: reduce) { .sb-social a { transition: none; } }
+
+/* Award band, straight after the hero */
+.sb-award { background: #fff; padding: 40px 0 32px; }
+.sb-award-card { display: grid; gap: 20px; padding: 16px; border-radius: 24px; background: var(--sb-blue-soft); }
+.sb-award-media { margin: 0; }
+.sb-award-media img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.sb-award-text { padding: 0 8px 8px; }
+.sb-award-text .sb-section-title { margin: 0 0 12px; }
+.sb-award-text p:last-child { margin: 0; font-size: 17px; line-height: 1.65; color: var(--sb-ink-2); max-width: 520px; }
+@media (min-width: 768px) {
+  .sb-award { padding: 56px 0 40px; }
+  .sb-award-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px; padding: 20px 40px 20px 20px; }
+  .sb-award-text { padding: 0; }
+}
+@media (min-width: 992px) {
+  .sb-award { padding: 72px 0 48px; }
+  .sb-award-card { gap: 56px; padding: 24px 56px 24px 24px; }
+}
