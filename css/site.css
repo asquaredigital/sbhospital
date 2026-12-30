@@ -731,20 +731,57 @@
 .sb-social svg { width: 20px; height: 20px; fill: currentColor; }
 @media (prefers-reduced-motion: reduce) { .sb-social a { transition: none; } }
 
-/* Award band, straight after the hero */
-.sb-award { background: #fff; padding: 40px 0 32px; }
-.sb-award-card { display: grid; gap: 20px; padding: 16px; border-radius: 24px; background: var(--sb-blue-soft); }
-.sb-award-media { margin: 0; }
-.sb-award-media img { display: block; width: 100%; height: auto; border-radius: 16px; }
-.sb-award-text { padding: 0 8px 8px; }
-.sb-award-text .sb-section-title { margin: 0 0 12px; }
-.sb-award-text p:last-child { margin: 0; font-size: 17px; line-height: 1.65; color: var(--sb-ink-2); max-width: 520px; }
-@media (min-width: 768px) {
-  .sb-award { padding: 56px 0 40px; }
-  .sb-award-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px; padding: 20px 40px 20px 20px; }
-  .sb-award-text { padding: 0; }
-}
 @media (min-width: 992px) {
-  .sb-award { padding: 72px 0 48px; }
   .sb-award-card { gap: 56px; padding: 24px 56px 24px 24px; }
 }
+
+/* Click-to-enlarge photos (js/site.js opens .sb-zoom links in the photo viewer) */
+.sb-zoom { position: relative; display: block; min-height: 0; border-radius: 20px; cursor: zoom-in; }
+.sb-zoom::after {
+  content: ""; position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23075aa6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 18px no-repeat;
+  box-shadow: 0 4px 12px rgba(20,32,46,.2); transition: transform .2s;
+}
+.sb-zoom:hover::after, .sb-zoom:focus-visible::after { transform: scale(1.1); }
+.sb-zoom:focus-visible { outline: 3px solid #f5a524; outline-offset: 3px; }
+
+.sb-lightbox {
+  width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0;
+  border: 0; background: transparent; color: #fff;
+}
+.sb-lightbox::backdrop { background: rgba(10, 18, 28, .92); }
+.sb-lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.sb-lightbox figure { margin: 0; padding: 64px 16px 24px; max-width: 100%; text-align: center; }
+.sb-lightbox img { display: block; max-width: min(1200px, 100%); max-height: calc(100vh - 150px); width: auto; height: auto; margin: 0 auto; border-radius: 12px; }
+.sb-lightbox figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.85); }
+.sb-lightbox-count { position: absolute; top: 22px; left: 20px; margin: 0; font-size: 14px; color: rgba(255,255,255,.7); }
+.sb-lightbox button {
+  position: absolute; display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer;
+}
+.sb-lightbox button:hover { background: rgba(255,255,255,.28); }
+.sb-lightbox button:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+.sb-lightbox button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sb-lightbox-close { top: 10px; right: 12px; }
+.sb-lightbox-prev, .sb-lightbox-next { bottom: 16px; }
+.sb-lightbox-prev { left: calc(50% - 60px); }
+.sb-lightbox-next { right: calc(50% - 60px); }
+.sb-lightbox[data-single] .sb-lightbox-prev, .sb-lightbox[data-single] .sb-lightbox-next, .sb-lightbox[data-single] .sb-lightbox-count { display: none; }
+@media (min-width: 768px) {
+  .sb-lightbox figure { padding: 64px 96px 32px; }
+  .sb-lightbox-prev, .sb-lightbox-next { top: 50%; bottom: auto; transform: translateY(-50%); }
+  .sb-lightbox-prev { left: 24px; }
+  .sb-lightbox-next { right: 24px; }
+}
+
+/* Homepage: award mention in the About section (links to about-us.html#awards) */
+.sb-about-award {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 28px; padding: 12px 16px 12px 12px;
+  border: 1px solid var(--sb-line); border-radius: 16px; background: #fff; color: var(--sb-ink-2);
+  font-size: 15px; line-height: 1.45; text-decoration: none; transition: border-color .2s;
+}
+.sb-about-award:hover, .sb-about-award:focus { border-color: var(--sb-blue); text-decoration: none; color: var(--sb-ink-2); }
+.sb-about-award strong { display: block; font-size: 16px; color: var(--sb-ink); }
+.sb-about-award-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--sb-blue-soft); color: var(--sb-blue); }
+.sb-about-award-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 992px) { .sb-about-award { max-width: 460px; } }

@@ -96,3 +96,26 @@
   .sb-leaders + .sb-cta { padding-top: 96px; }
   .sb-person { grid-template-columns: 200px 1fr; gap: 40px; padding: 24px 40px 24px 24px; }
 }
+
+/* Awards & recognition */
+.sb-awards { background: #fff; padding: 56px 0 0; }
+.sb-award-list { display: grid; gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+.sb-award-item { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; padding: 16px; border: 1px solid var(--sb-line); border-radius: 20px; }
+.sb-award-item .sb-zoom { border-radius: 14px; }
+.sb-award-item .sb-zoom::after { right: 6px; bottom: 6px; width: 30px; height: 30px; background-size: 14px; }
+.sb-award-item img { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 14px; background: var(--sb-blue-soft); }
+.sb-award-name { margin: 0 0 4px; font-family: "Work Sans", Arial, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--sb-ink); }
+.sb-award-item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--sb-ink-2); }
+.sb-award-item .sb-award-meta { margin-top: 4px; font-size: 14px; color: #5b6676; }
+.sb-awards + .sb-cta { padding-top: 56px; }
+@media (min-width: 768px) {
+  .sb-awards { padding-top: 80px; }
+  .sb-award-list { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .sb-award-item { grid-template-columns: 112px 1fr; gap: 22px; padding: 20px; }
+  .sb-award-item img { width: 112px; height: 112px; }
+  .sb-awards + .sb-cta { padding-top: 80px; }
+}
+@media (min-width: 992px) {
+  .sb-awards { padding-top: 96px; }
+  .sb-awards + .sb-cta { padding-top: 96px; }
+}
